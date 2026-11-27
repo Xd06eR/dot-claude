@@ -21,7 +21,7 @@
 # prompt-mention of the protocol does not pass.
 # Residuals, accepted: form not content (an unread invoke still passes),
 # fail-open when the transcript is unreadable, one subprocess per Agent call,
-# per-turn freshness (each new user message resets the horizon).
+# per-turn freshness (user text turns reset it; rare string-content turns do not).
 INPUT=$(cat)
 TRANSCRIPT=$(echo "$INPUT" | grep -oE '"transcript_path": ?"[^"]*"' | head -1 | cut -d'"' -f4 | tr -s '\\' | tr '\\' '/')
 if [ -z "$TRANSCRIPT" ] || [ ! -f "$TRANSCRIPT" ]; then
