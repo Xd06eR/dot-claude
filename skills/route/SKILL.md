@@ -5,13 +5,12 @@ disable-model-invocation: true
 origin: custom
 ---
 
-Match the task to an entry below, state the pick with a one-line reason, then run it. Model-invoked targets: call the Skill tool with the skill's name. User-invoked targets (slash-marked): read `~/.claude/skills/<name>/SKILL.md` in full and follow it inline. Agent targets (marked dispatch): dispatch per dispatch-protocol. Confirm the pick with the user first when the target writes durable artifacts or runs long (`/bake-design`, `build-feature`, `/wayfinder`, the four `/create-*` and `/maintain-*` generators). No entry matches: scan `~/.claude/skills/*/SKILL.md` frontmatter and pick from the live inventory, never from memory.
+Match the task to an entry below, state the pick with a one-line reason, then run it. Model-invoked targets: call the Skill tool with the skill's name. User-invoked targets (slash-marked): read `~/.claude/skills/<name>/SKILL.md` in full and follow it inline. Agent targets (marked dispatch): dispatch per dispatch-protocol. Confirm the pick with the user first when the target writes durable artifacts or runs long (`/bake-design`, `build-feature`, the four `/create-*` and `/maintain-*` generators). No entry matches: scan `~/.claude/skills/*/SKILL.md` frontmatter and pick from the live inventory, never from memory.
 
 ## The pipeline
 
 Development work enters the spine at the earliest unmet stage:
 
-- Effort too big to decide in one session → /wayfinder (staging map of open questions, hands off to /bake-design)
 - No settled design → /grill-me (rulings stay in conversation) or /grill-with-docs (capture rulings as docs along the way)
 - Design settled → /bake-design (canonical design doc)
 - Design doc exists → /plan-from-design (spec + plan pairs); plan-review as needed
@@ -46,15 +45,13 @@ Guard: design-build only runs on a settled direction; a from-scratch ask goes to
 - Generate missing docs from code (README, API reference, architecture, tutorials) → document-generate
 - Write or edit agent-facing prose (skills, CLAUDE.md, AGENTS.md, tool definitions) → writing-for-agents (reference)
 - Audit durable text for session-vantage leakage before canonizing → trim-session-leakage (follows writing-for-agents)
-- Investigate a topic against primary sources, produce a findings file → research (quick lookups go to the Explore agent, not routed)
+- Quick lookups (search, fan-out reads) → dispatch the Explore agent
 
 ## Understanding and sessions
 
 - Compact the session (produce the compact instruction and resume prompt) → /compact-pair
 - Write a handoff document for a fresh session, another agent, or another project → /handoff
-- Long-term teaching (multi-session course workspace) → /teach; end-of-session comprehension check → /teach-back
-- A decision needs a third party's knowledge → /to-questionnaire
-- Steps only a human can perform (provisioning, credentials, dashboards, one-off migrations) → /wizard
+- End-of-session comprehension check → /teach-back
 
 ## Security, data, and agents
 
