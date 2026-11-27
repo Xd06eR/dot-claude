@@ -374,9 +374,13 @@ function buildAudit(reqJson, inputTokens, version, wireBytes) {
   // nothing (no phantom "[]" wrapper bytes)
   const later = (reqJson.messages || []).slice(1).filter((m) => m.role === "user" || m.role === "assistant");
   const laterBytes = later.length ? Buffer.byteLength(JSON.stringify(later)) : 0;
-  const userDir = path.join(os.homedir(), ".claude");
+  // Windows spells the same dir with either drive-letter case and either
+  // slash; normalize before prefix-matching or the Type column misclassifies
+  const norm = process.platform === "win32" ? (p) => p.replace(/\//g, "\\").toLowerCase() : (p) => p;
+  const userDir = norm(path.join(os.homedir(), ".claude"));
+  const cwdDir = norm(process.cwd());
   for (const s of sections) {
-    if (s.path) s.type = s.path.startsWith(userDir) ? "User" : (s.path.startsWith(process.cwd()) ? "Project" : "—");
+    if (s.path) { const p = norm(s.path); s.type = p.startsWith(userDir) ? "User" : (p.startsWith(cwdDir) ? "Project" : "—"); }
   }
   const requestBytes = sysBytes + toolsBytes + ctxBytes + promptBytes + laterBytes;
   return {
