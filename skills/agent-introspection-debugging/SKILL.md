@@ -112,7 +112,6 @@ Good pattern:
 
 ## Related skills
 
-- Call the Skill tool with "verification-before-completion" after recovery if code was changed.
 - Use `plan-review` when the issue is not technical failure but decision ambiguity.
 
 ## Output Standard
