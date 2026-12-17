@@ -124,7 +124,7 @@ Ordered by dependency, within and across features.
 2. notes-api (consumes: notes-model; auth-api)
 ```
 
-Rows are born bare; the only later mark is `· plan-reviewed`, added when an independent review passes. The file ends with a `## Dependency graph` section — one mermaid block drawn from the rows' consumes annotations (they are authoritative; the graph is the human-readable render):
+The file ends with a `## Dependency graph` section — one mermaid block drawn from the rows' consumes annotations (they are authoritative; the graph is the human-readable render):
 
 ```mermaid
 graph LR
@@ -135,4 +135,4 @@ graph LR
 
 ## Gate
 
-Print the component list + dependency order for review, then iterate with the user on the artifacts: fix what reads wrong, settle the decisions likely to change. Propose `plan-review` when the plan warrants an independent pass; the choice is the user's. At the gate's close, when the project keeps a `TODO.md`, advance the feature row in it to the chosen next step (review the plan when an independent pass is chosen, build when declined), and commit the advance and the new `docs/plan/` content. `build-brief` follows when review passes or is declined.
+Print the component list + dependency order for review, then iterate with the user on the artifacts: fix what reads wrong, settle the decisions likely to change. Iterate until the user approves, then advance the feature row in `TODO.md` (when the project keeps one) to `build` and commit the advance and the new `docs/plan/` content. Point them at `build-brief`.

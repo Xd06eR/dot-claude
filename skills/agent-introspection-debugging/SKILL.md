@@ -112,7 +112,7 @@ Good pattern:
 
 ## Related skills
 
-- Use `plan-review` when the issue is not technical failure but decision ambiguity.
+- Call the Skill tool with "grill-me" when the issue is not technical failure but decision ambiguity.
 
 ## Output Standard
 
