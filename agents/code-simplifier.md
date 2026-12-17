@@ -2,7 +2,7 @@
 name: code-simplifier
 description: Simplify recently modified code while preserving exact functionality. Dispatch once a coding task passes review/checks; it edits in place. Returns a terse change report.
 tools: Read, Edit, Grep, Glob, Bash
-origin: pr-review-toolkit + code-simplifier plugin + deepseek-harness
+origin: claude-plugins-official + deepseek-harness
 part-of: code-review
 ---
 

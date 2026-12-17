@@ -2,7 +2,7 @@
 name: code-reviewer
 description: Review a diff through ONE named lens file. Dispatch one per selected aspect, in parallel; each returns an independent, severity-ranked findings report. Dispatched by code-review, never directly.
 tools: Read, Grep, Glob, Bash
-origin: pr-review-toolkit + mattpocock + ECC
+origin: claude-plugins-official + mattpocock + ECC
 part-of: code-review
 ---
 
