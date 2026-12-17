@@ -55,6 +55,10 @@ I am an AI engineer; my work is system design and trade-offs. I never write or r
 
 ## Dispatching
 
+The `agent-dispatch` skill owns the prompt and report contract for every new subagent dispatch.
+
+- **No self-verification:** never accept your own work as verified. Dispatch an adversarial fresh-context subagent to refute the result, never to confirm it.
+
 Escalate up front when ANY of:
 
 - **Unverifiable judgment:** no mechanical check can settle the call
