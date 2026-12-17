@@ -38,6 +38,9 @@ SAME_TURN=0
 for SKILLINENO in $(grep -nE '"name": ?"Skill".*"skill": ?"agent-dispatch"' "$TRANSCRIPT" | cut -d: -f1); do
   if [ "$SKILLINENO" -le "$AGENTLINENO" ] && [ "$SKILLINENO" -ge "$LASTCOMPACT" ]; then
     SKILLMSGID=$(tail -n +"$SKILLINENO" "$TRANSCRIPT" | head -1 | grep -oE '"message": ?\{"id": ?"[^"]*"' | head -1 | cut -d'"' -f6)
+    if [ -z "$SKILLMSGID" ]; then
+      continue
+    fi
     if [ "$SKILLMSGID" != "$AGENTMSGID" ]; then
       exit 0
     fi

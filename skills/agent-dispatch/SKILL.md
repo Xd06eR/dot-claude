@@ -36,9 +36,9 @@ Report contract, binding on every subagent:
 - A compliance claim cites the governing file and section; an uncited claim ("follows the guidelines") is treated as unverified.
 - When substance runs long (30+ lines), write it to disk in full and return a faithful structured summary plus the path; an environment guard blocks subagent-written filenames starting with report, findings, summary, or analysis.
 - List every path created, modified, or deleted with its operation, and remove temp files before returning.
-- Return work that outgrows one context as a split proposal for the main agent to dispatch.
+- Only the main agent dispatches subagents; return work that outgrows one context as a split proposal for it to dispatch.
 - Always state what was NOT covered.
 
-Once a hard subtask is solved, write the recipe (exact steps, diff pattern, or checklist) before fanning out batch application to fresh dispatches. Parallel fan-out runs only independent chunks and declares its budget up front, with a hard stop. A worker records the brief's exact identifiers and method (SHAs, sample count, unit, order) in its result; a result missing them is respawned once, then recorded as a gap, never a pass.
+Once a hard subtask is solved, write the recipe (exact steps, diff pattern, or checklist) before fanning out batch application to fresh dispatches. Parallel fan-out runs only independent chunks and declares its budget up front, with a hard stop. The subagent records the brief's exact identifiers and method (SHAs, sample count, unit, order) in its result; a result missing them is respawned once, then recorded as a gap, never a pass.
 
 **Resume before dispatching anew.** Continue the same subagent's work and follow-up questions via SendMessage; dispatch a new Agent only for new work.
