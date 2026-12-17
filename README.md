@@ -47,7 +47,6 @@ Every skill and agent carries its primary source in frontmatter `origin` (`custo
 - [mattpocock/skills](https://github.com/mattpocock/skills)
 - [pstack](https://github.com/cursor/plugins/tree/main/pstack)
 - [reverse-skill](https://github.com/zhaoxuya520/reverse-skill)
-- [superpowers](https://github.com/obra/superpowers)
 - [taste-skill](https://github.com/Leonxlnx/taste-skill)
 
 Upstream changes are adoption candidates, gated per the adoption review in [CANON.md](CANON.md#2-adopting-and-extracting-components).
