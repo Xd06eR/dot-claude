@@ -12,7 +12,7 @@ How to update the harness (`~/.claude`) without silently degrading it.
 ## Edit protocol
 
 1. **Prune only with coverage:** before pruning any doc, audit that every load-bearing item lives elsewhere (or move it first), and that no inbound reference dangles.
-2. **Per-edit gate:** durable files change via the Edit tool only, one at a time, exact new text and reasoning stated before each call.
+2. **Per-edit gate:** durable files change via the Edit tool only, one at a time, reasoning stated before each call.
 3. **Never read or commit `settings.json` wholesale:** it can carry a live provider token.
 
 ## House style for durable files
