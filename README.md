@@ -61,7 +61,7 @@ Upstream changes are adoption candidates, gated per the adoption review in [CANO
 | `rtk hook claude` | Token-optimized Bash proxy; requires RTK on `PATH` |
 | `~/.claude/hooks/block-git-gh-mutations.sh` | Blocks dangerous `git`/`gh` mutations, keeping them user-run |
 | `~/.claude/hooks/block-secret-paths.sh` | Backstops the Read-deny for secret paths |
-| `~/.claude/hooks/block-agent-without-protocol.sh` | Blocks subagent dispatches with no prior dispatch-protocol skill invoke |
+| `~/.claude/hooks/block-agent-without-protocol.sh` | Blocks subagent dispatches with no prior agent-dispatch skill invoke |
 
 ## Restore MCP servers
 
