@@ -36,16 +36,16 @@ The invocation may name a fixed point and review aspects; with no aspects named,
 
    Select the requested finding aspects first: if none are named, select `code`, `spec`, and `tests` (so `simplify` alone still runs the default core); `all` selects every finding-producing aspect. Then apply these applicability checks:
 
-   - **code:** code-reviewer (general quality, comments included); always applicable. Its dispatch prompt names `~/.claude/skills/code-review/review-standards.md` as the checklist source
-   - **tests:** pr-test-analyzer when behavior or test files changed
-   - **errors:** silent-failure-hunter when error handling changed
-   - **types:** type-design-analyzer when types are added or modified
-   - **spec:** spec-reviewer when an originating spec/issue/PRD exists. Search order: issue references in commit messages → a path the user passed → a spec file matching the branch/feature under the project's spec/plan dirs. If none found, ask the user; if there is none, skip and note "no spec available" in the summary
+   - **code:** lens `code.md` (general quality, comments included); always applicable. Its dispatch prompt names `~/.claude/skills/code-review/review-standards.md` as the checklist source
+   - **tests:** lens `tests.md` when behavior or test files changed
+   - **errors:** lens `errors.md` when error handling changed
+   - **types:** lens `types.md` when types are added or modified
+   - **spec:** lens `spec.md` when an originating spec/issue/PRD exists. Search order: issue references in commit messages → a path the user passed → a spec file matching the branch/feature under the project's spec/plan dirs. If none found, ask the user; if there is none, skip and note "no spec available" in the summary
    - **simplify:** code-simplifier after passing review (polish and refine)
 
 5. **Launch Review Agents**
 
-   Issue all selected finding-producing agent dispatches in a single turn so they run in parallel. Each prompt carries the captured diff scope; spec-reviewer's prompt also carries the resolved spec path or fetched contents. Collect every report before aggregation.
+   Issue all selected finding-producing dispatches in a single turn so they run in parallel: one dispatch per selected aspect with subagent_type `code-reviewer`, never folding two lenses into one dispatch. Each prompt carries the captured diff scope and names exactly one lens file by absolute path under `~/.claude/skills/code-review/lenses/`; the spec dispatch also carries the resolved spec path or fetched contents. Collect every report before aggregation.
 
    Every dispatch prompt carries the evidence contract: a finding that claims misbehavior (a bug, a broken error path, a race, a regression) must name the exact command that proves it, the output the command printed, and the expected output. Findings settled by reading (coverage, type design, spec fidelity, style) are exempt. Each prompt also carries: a search that finds nothing is an answer; never invent a caller or an API.
 
@@ -74,12 +74,12 @@ The invocation may name a fixed point and review aspects; with no aspects named,
    ## Strengths
    - [strength] [[agents]]
 
-   ## Per-agent finding counts
-   - code-reviewer: N
-   - pr-test-analyzer: N
-   - silent-failure-hunter: N
-   - type-design-analyzer: N
-   - spec-reviewer: N
+   ## Per-lens finding counts
+   - code: N
+   - tests: N
+   - errors: N
+   - types: N
+   - spec: N
 
    ## Recommendation
    BLOCK — N CRITICAL finding(s) must fix before merge.
@@ -93,11 +93,11 @@ The invocation may name a fixed point and review aspects; with no aspects named,
 
 ## Aggregation
 
-Each finding-producing agent returns findings independently; without this step, the same defect reported by two agents appears twice, and findings are not severity-normalized or ranked.
+Each lens returns findings independently; without this step, the same defect reported by two lenses appears twice, and findings are not severity-normalized or ranked.
 
-1. **Collect.** Gather every finding from every dispatched finding-producing agent. Each finding carries the contract: location (`file:line` or range) + severity (`CRITICAL` / `HIGH` / `MEDIUM` / `LOW`) + issue + fix.
+1. **Collect.** Gather every finding from every dispatched lens. Each finding carries the contract: location (`file:line` or range) + severity (`CRITICAL` / `HIGH` / `MEDIUM` / `LOW`) + issue + fix.
 2. **Verify.** Grade each behavioral finding's evidence on the ladder: said-so < pointed file:line < walked failure path < ran the real code < reproduced in the running app. Re-run its command: output that reproduces the claimed failure keeps the finding; output that does not drops it; a command that cannot run here marks it unproven. CRITICAL and HIGH require a run: a behavioral claim below "ran the real code" is downgraded, never a blocker.
-3. **Dedup.** Merge findings that target the same `file:line` (or overlapping line ranges) and the same issue. Merge findings that share a root cause into one entry listing every location, even across agents. Each merged entry cites every contributing agent, e.g. `[code-reviewer, type-design-analyzer]`. Do not drop a finding only one agent produced; do not double-count identical findings from two agents.
+3. **Dedup.** Merge findings that target the same `file:line` (or overlapping line ranges) and the same issue. Merge findings that share a root cause into one entry listing every location, even across lenses. Each merged entry cites every contributing lens, e.g. `[code, types]`. Do not drop a finding only one lens produced; do not double-count identical findings from two lenses.
 4. **Normalize.** Group by severity bucket using this scale:
 
    | Level | Meaning | Action |
@@ -109,17 +109,17 @@ Each finding-producing agent returns findings independently; without this step, 
 
    Calibrate the report: one substantiated blocker outweighs a list of nits. Deliberate half-built work the change leaves behind (a spike, harness, scaffold, phased feature, blast-radius buffer, incidental cleanup) is not a defect; report it only when accidental or when the change half-repairs it.
 5. **Rank and output.** CRITICAL first, then HIGH, MEDIUM, LOW. Each entry: severity, location, issue, contributing agent(s), fix.
-6. **Per-agent tally.** Append a one-line count per dispatched finding-producing agent (pre-dedup count), so no agent's contribution is hidden by dedup.
+6. **Per-lens tally.** Append a one-line count per dispatched lens (pre-dedup count), so no lens's contribution is hidden by dedup.
 7. **Ship/block recommendation.** Block if any CRITICAL; otherwise ship. HIGH findings are ship-with-caution, not block.
 8. **Empty case.** If zero findings, say so explicitly: zero verified findings after the verify pass is a valid result. Do not imply clean by silence, and do not manufacture findings to fill the report.
 
 ## `code-simplifier` gating
 
-`code-simplifier` runs LAST, only after the selected finding-producing agents finish and the review passes (no CRITICAL and no HIGH), and only when the invocation names `simplify` (never under `all`). It applies simplifications in place; it does not produce findings.
+`code-simplifier` runs LAST, only after the selected lenses finish and the review passes (no CRITICAL and no HIGH), and only when the invocation names `simplify` (never under `all`). It applies simplifications in place; it does not produce findings.
 
 ## Ruled out (do not do)
 
-- Dispatch agents other than the six in step 4: `code-reviewer`, `pr-test-analyzer`, `silent-failure-hunter`, `type-design-analyzer`, `spec-reviewer`, `code-simplifier`.
+- Dispatch agents other than `code-reviewer` (one dispatch per selected lens) and `code-simplifier`; never fold two lenses into one dispatch.
 - Run `git commit`, `git push`, or any destructive op.
 - Emit usage examples, agent descriptions, tips, workflow integration, or troubleshooting notes; CLAUDE.md routes usage.
 - Skip aggregation. The dedup and severity normalization are the point of this skill.
