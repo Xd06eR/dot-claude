@@ -39,7 +39,7 @@ The mandatory checks in `~/.claude/rules/engineering-standards.md` own this list
 
 ### Over-engineering
 
-Hunt complexity only; correctness, security, and performance stay with their own passes. Working is not the bar: a change that leaves the codebase structurally messier (a layer it could do without, special-case branches bolted onto a shared flow, a file pushed past its healthy size) is a finding even when nothing is broken. For each change, first ask whether a reframing deletes the complexity instead of adding to it.
+Hunt complexity only; correctness, security, and performance stay with their own passes. Working is not the bar: a change that leaves the codebase structurally messier (a layer it could do without, special-case branches bolted onto a shared flow, a file pushed past its healthy size) is a finding even when nothing is broken, rated at its real severity, never an automatic LOW. For each change, first ask whether a reframing deletes the complexity (fewer branches, helpers, or layers) instead of adding to it.
 
 - Dead code this change created, unused flexibility, speculative features - delete; pre-existing dead code is surfaced, and its removal is separate work
 - Hand-rolled versions of what the standard library ships - use the stdlib function
