@@ -22,13 +22,13 @@ My git-tracked agent harness for Claude Code.
 
 ## The workflow spine
 
-The pipeline in order: `setup-workflow` once per project · `session-sync` at session start and end · then per feature: grill-me / grill-with-docs → bake-design → plan-from-design → (plan-review, as needed) → build-brief → build-feature → (code-review, as needed) → qa. Each step's trigger and mechanics live in its skill's description and body.
+The pipeline in order: `setup-workflow` once per project · `session-sync` at session start and end · then per feature: grill-me / grill-with-docs → plan-from-design → (plan-review, as needed) → build-brief → build-feature → (code-review, as needed) → qa. Each step's trigger and mechanics live in its skill's description and body.
 
 **Layers are optional; the rest are phase artifacts:** `OPEN-QUESTIONS.md`, `CONTEXT.md`, `TODO.md` (default on), `PROGRESS-LOG.md`, `docs/adr/` are adopted per project as needed; `docs/design/`, `docs/plan/`, `docs/build/` are filled by the pipeline as work reaches each phase.
 
 ## The four workflow paths
 
-Two axes, four paths. The docs axis picks the opening: `grill-me` keeps rulings in the conversation, `grill-with-docs` captures them as they are made. The spine axis picks how much of the spine runs: a settled design that fits one context builds directly via `build-feature` with no feature named (it steps back to `plan-from-design` past one context); anything bigger, or work that needs the full cycle to stay maintainable, runs the spine end to end. Planning always consumes a baked design, so a no-docs route bakes from the conversation first.
+Two axes, four paths. The docs axis picks the opening: `grill-me` keeps rulings in the conversation, `grill-with-docs` captures them as they are made. The spine axis picks how much of the spine runs: a settled design that fits one context builds directly via `build-feature` with no feature named (it steps back to `plan-from-design` past one context); anything bigger, or work that needs the full cycle to stay maintainable, runs the spine end to end.
 
 | Opening | Build directly | Plan first |
 |---|---|---|

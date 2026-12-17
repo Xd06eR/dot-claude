@@ -6,23 +6,23 @@ origin: custom
 
 The live register of design questions still in flight. One register per project (default `OPEN-QUESTIONS.md` at the project root; the project's `CLAUDE.md` may name another path), created lazily on the first ruling or question it needs to hold: never park rulings in another file.
 
-The register is a state document holding live items only. An entry leaves the register at bake: the design goes to canonical, the context goes to ADRs. The reasoning narrative of a session belongs to `PROGRESS-LOG.md` when the project keeps one.
+The register is a state document holding live items only. An entry leaves the register once its rulings are settled and any qualifying ADRs are written. The reasoning narrative of a session belongs to `PROGRESS-LOG.md` when the project keeps one.
 
 ## Status legend
 
 Entry-level statuses:
 
 - 🟡 **OPEN** — no ruling yet
-- 🟢 **RULED** — all sub-questions ruled, bake not yet run
+- 🟢 **RULED** — all sub-questions ruled, entry not yet retired
 - ⛔ **BLOCKED** — cannot proceed; name the gate (user-time, a dependency, something external)
 
 Per-ruling marker:
 
-- ⚠️ **PROVISIONAL** — the ruling is recorded, but one of its inputs comes from a question still open. Written inline as `⚠️ PROVISIONAL — depends on #NN Q#`, naming the question, not just the entry. It blocks that ruling alone from baking while the rest of its entry proceeds, and it is the pointer for the reverse sweep.
+- ⚠️ **PROVISIONAL** — the ruling is recorded, but one of its inputs comes from a question still open. Written inline as `⚠️ PROVISIONAL — depends on #NN Q#`, naming the question, not just the entry. It blocks that ruling alone from retiring while the rest of its entry proceeds, and it is the pointer for the reverse sweep.
 
-There is deliberately no BAKED status. An entry is deleted at bake, so the status would never rest on anything; a terminal state invites entries to linger in the live file.
+There is deliberately no DONE status. A settled entry is deleted, so the status would never rest on anything; a terminal state invites entries to linger in the live file.
 
-The glyph is a coarse headline; the real gate for baking is every ruling being free of ⚠️ PROVISIONAL markers.
+The glyph is a coarse headline; the real gate for retiring an entry is every ruling being free of ⚠️ PROVISIONAL markers.
 
 ## Entry format
 
@@ -30,7 +30,7 @@ One entry per question, numbered stably (#NN).
 
 This is the one artifact where design and context may be entangled: an entry may sprawl, hold competing options, and carry half-answered sub-questions while open.
 
-Compaction happens at bake, never before: compressing an entry mid-flight destroys the material the ruling will be built from.
+Compaction happens at retirement, never before: compressing an entry mid-flight destroys the material the ruling will be built from.
 
 ```markdown
 ## <NN>. <Question title>
@@ -52,11 +52,11 @@ An entry with related neighbors may add an **Interaction:** block naming which e
 
 - **Write as you go.** A ruling lands in its entry the moment it is ruled: one sub-item decided, one edit applied. Never batch rulings to the end of the discussion or the session; a ruling that lives only in conversation is one compact away from lost.
 - **Number rulings stably (R1, R2, …).** The id is how everything else names the ruling: supersession pointers and resolved open items all reference it. R-numbers are entry-local: inside the entry cite as `R4`; from anywhere else cite as `#NN R4`.
-- **Supersede by strikethrough.** When a new ruling replaces an old one, strike the old line and point at the new (`~~R4: …~~ SUPERSEDED → R9`); never delete it and never silently rewrite it. The struck text stops the old option being re-proposed next session, and it is the raw material the bake's ADR Considered-options draws from. For a partial amendment, strike only the affected clause.
+- **Supersede by strikethrough.** When a new ruling replaces an old one, strike the old line and point at the new (`~~R4: …~~ SUPERSEDED → R9`); never delete it and never silently rewrite it. The struck text stops the old option being re-proposed next session, and it is the raw material an ADR's Considered options draws from. For a partial amendment, strike only the affected clause.
 - **Fold, don't fork.** When a new question is the same topic as an open entry, fold it in and note the fold (`folds #NN`): entry numbers are never reused, and the note is what keeps references to the folded entry resolving.
 - **Mark PROVISIONAL** any ruling whose inputs come from a question still open, including an open question inside the same entry. Mark it as the ruling is written: a ruling recorded as confirmed reads as confirmed in every later session, and nothing re-derives what it leaned on.
-- **Sweep the reverse direction** when a question is ruled: grep `depends on` for its number, re-check every marked ruling against the answer just reached, and clear the marker or restate what still blocks it. Clearing is a required step, not a courtesy: a marker left standing after its dependency lands blocks a bake that should proceed.
+- **Sweep the reverse direction** when a question is ruled: grep `depends on` for its number, re-check every marked ruling against the answer just reached, and clear the marker or restate what still blocks it. Clearing is a required step, not a courtesy: a marker left standing after its dependency lands blocks an entry that should retire.
 - **Rejected options earn a line only when real.** Record a rejection when the option is plausible enough to be proposed again; a rejection nobody would ever revisit needs no record.
-- **Prune trigger.** If the register exceeds ~1,500 lines OR ~100 KB, run a prune sweep: bake what is ready, drop what is stale, restate what still matters. Sprawl while open is legitimate, so the threshold is loose; the byte half exists because line counts miss prose walls.
-- **Entries leave at bake.** `bake-design` deletes a fully-baked entry; a partially-baked entry stays, holding only its unbaked rulings. Nothing is archived into the register.
-- When the project keeps a `TODO.md`, actionable entries (above all BLOCKED ones) also surface there as task rows referencing the entry number, written by `session-sync` and `bake-design`'s hand-off row. The register holds the design detail, `TODO.md` holds the pick-next menu.
+- **Prune trigger.** If the register exceeds ~1,500 lines OR ~100 KB, run a prune sweep: retire what is settled, drop what is stale, restate what still matters. Sprawl while open is legitimate, so the threshold is loose; the byte half exists because line counts miss prose walls.
+- **Entries leave when settled.** Write any qualifying ADRs first, then delete a fully settled entry; a partially settled entry stays, holding only its open or PROVISIONAL rulings. Nothing is archived into the register.
+- When the project keeps a `TODO.md`, actionable entries (above all BLOCKED ones) also surface there as task rows referencing the entry number, written by `session-sync`. The register holds the design detail, `TODO.md` holds the pick-next menu.

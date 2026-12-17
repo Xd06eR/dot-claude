@@ -1,6 +1,6 @@
 ---
 name: design-audit
-description: "Audit design docs: consistency (do the docs contradict each other), completeness (did every decision reach a doc), and soundness (is the decision correct). Use before or after a bake, or before compacting. Returns severity-ranked findings and a verdict."
+description: "Audit design docs: consistency (do the docs contradict each other), completeness (did every decision reach a doc), and soundness (is the decision correct). Use after a design discussion or doc update, or before compacting. Returns severity-ranked findings and a verdict."
 argument-hint: <consistency | completeness | soundness> [docs | full]
 origin: custom
 ---
@@ -78,8 +78,8 @@ Source: the docs themselves — `docs/design/`, `OPEN-QUESTIONS.md`, and `docs/a
 2. **Terminology.** Grep for drifted or banned terms against `CONTEXT.md`.
 3. **Contracts.** Every event name, path, field name, and schema column identical across all docs that touch it. Name-level, not semantic: two docs can still assign the same field different owners, so pair this check with a judgment read when the docs describe who writes what.
 4. **Stale proposals.** Grep for terms dropped or superseded per `docs/adr/` and `OPEN-QUESTIONS.md`: any hit is either gone or marked superseded at its source.
-5. **Cross-refs.** Markdown links between docs resolve; `#NN` references match live entries; entries are deleted at bake, and their decision record lives in `docs/adr/`.
-6. **ADR ↔ index.** Every ADR in `docs/adr/` has a row in `docs/adr/README.md`; every row's status matches its ADR's `Status` field. A bake that produced no ADR for an independently-reversible ruling is a gap.
+5. **Cross-refs.** Markdown links between docs resolve; `#NN` references match live entries; settled entries are deleted, and their decision record lives in `docs/adr/`.
+6. **ADR ↔ index.** Every ADR in `docs/adr/` has a row in `docs/adr/README.md`; every row's status matches its ADR's `Status` field. A settled ruling that is independently reversible but has no ADR is a gap.
 7. **Supersession.** Where canonical was rewritten by a later decision, the predecessor ADR must read `superseded by NNNN`. A superseded decision whose ADR still reads `accepted` is a silently wrong index.
 8. **Recounts.** Anything whose stated size changed under audit (endpoint totals, table counts, event lists) gets recounted by hand: every other check here compares names, never sums.
 9. **Said vs written (transcript runs only).** For every decision stated in the transcript, does the doc now say the same? Report both directions: a doc contradicting what the user ruled, and a doc asserting what the session never decided. Quote the ruling verbatim, turn included. The ruling text often sits in the assistant turn the user confirmed.
@@ -88,7 +88,7 @@ Severity: CRITICAL = direct contradiction between authoritative sources (two can
 
 ## Completeness
 
-**The method is enumeration, never attestation.** Enumerate the claims as a numbered list (one row per claim: every decision, ruling, correction, constraint, and rejected proposal, plus the reasoning behind each adopted choice). For each, cite the `file:line` where it now lives. Derive the gap list mechanically — cross-check every claim id against the target text with a script, never by re-reading. Report each gap with its target doc and the text to add; fixes are applied by the user or the invoking workflow (e.g. `bake-design`), then the audit re-runs from the top. Empty is done; report the list as evidence.
+**The method is enumeration, never attestation.** Enumerate the claims as a numbered list (one row per claim: every decision, ruling, correction, constraint, and rejected proposal, plus the reasoning behind each adopted choice). For each, cite the `file:line` where it now lives. Derive the gap list mechanically — cross-check every claim id against the target text with a script, never by re-reading. Report each gap with its target doc and the text to add; fixes are applied by the user or the invoking workflow (e.g. `open-questions`), then the audit re-runs from the top. Empty is done; report the list as evidence.
 
 Read the source from the start: the early turns are where the main context's recall is weakest.
 
@@ -102,7 +102,7 @@ Write-as-you-go is question-triggered — it captures answers and misses everyth
 
 ## Soundness
 
-Soundness is the judgment layer: the other two checks ask where content went, this one asks whether the design is correct and worth building on. Read adversarially — try to break the design and every ruling in it, and let what survives stand as the justification. It runs on unbaked rulings, never baked ones. Post-bake the answer is already in canonical, and a doubt about it opens a new entry.
+Soundness is the judgment layer: the other two checks ask where content went, this one asks whether the design is correct and worth building on. Read adversarially — try to break the design and every ruling in it, and let what survives stand as the justification. It runs on unsettled rulings, never settled ones. Once recorded, the answer is already in the docs, and a doubt about it opens a new entry.
 
 Scope: every ruling under audit. Probes 1-5 need a fixed value to check against (a number, formula, range, count, threshold, fixed vocabulary, or storage location); a direction-setting ruling that fixes none skips them. Probes 6-8 and the two sweeps apply to every ruling, prose included.
 
@@ -119,7 +119,7 @@ Enumerate the claims first, then run every applicable probe against every claim;
 
 Then two sweeps across the whole claim set:
 
-- **Dependency inversion, both directions.** Forward — a ruling whose inputs come from a question still open. Report it, name the question, and recommend the PROVISIONAL marker (marking stays with `open-questions` and `bake-design`). Reverse — a ruling marked PROVISIONAL whose named dependency has since been ruled. Report that too; a stale marker blocks a bake that should proceed.
+- **Dependency inversion, both directions.** Forward — a ruling whose inputs come from a question still open. Report it, name the question, and recommend the PROVISIONAL marker (marking stays with `open-questions`). Reverse — a ruling marked PROVISIONAL whose named dependency has since been ruled. Report that too; a stale marker blocks an entry that should retire.
 - **Unbudgeted cost.** A new agent call, context injection, per-turn write, or storage path introduced with no stated cost.
 
 Severity: CRITICAL = the design cannot work as written · HIGH = defect with a concrete failure scenario · MEDIUM = gap or cost that bites at build time · LOW = reasoning stated wrongly where the conclusion still stands.
