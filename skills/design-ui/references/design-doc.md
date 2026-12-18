@@ -98,12 +98,6 @@ Adapt the sections to the project and omit unused roles. Do not leave placeholde
 
 - Do: [specific, checkable rules]
 - Do not: [category defaults and project-specific failure modes to avoid]
-
-## Decisions
-
-| Decision | Rationale |
-|---|---|
-| [Durable decision] | [Why it fits this product and what it trades off] |
 ```
 
 ## Authoring craft
@@ -120,18 +114,17 @@ A preview, implementation, or review that contradicts the file is a finding to r
 
 ## Project instruction pointer
 
-When the user wants the project's agent instructions to enforce the maintained system, add or update a concise section in the project's `CLAUDE.md`:
+When the user wants the project's agent instructions to enforce `DESIGN.md`, add or update a concise `## Design system` section in the project's `CLAUDE.md`:
 
 ```markdown
-## Design System
+## Design system
 
-Read DESIGN.md before making visual or UI decisions.
-Follow its approved fonts, colors, spacing, components, and aesthetic direction.
-Surface any requested departure and change DESIGN.md only with explicit user approval.
-When reviewing or testing UI, flag mismatches with DESIGN.md.
+- Read `DESIGN.md` before making visual or UI decisions.
+- Follow its approved tokens, components, and visual direction, and flag mismatches during UI review.
+- Surface any requested departure and update `DESIGN.md` only with explicit user approval.
 ```
 
-Keep the pointer consistent with the project's existing instruction structure. Do not append a duplicate design-system section.
+Update an existing design-system section in place rather than appending a duplicate.
 
 ## Confirmation and handoff
 
