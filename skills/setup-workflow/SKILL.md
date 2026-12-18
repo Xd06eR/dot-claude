@@ -9,8 +9,8 @@ Write the workflow's document conventions into the project: the block into the r
 
 ## Process
 
-1. **Detect.** Find the project root (`git rev-parse --show-toplevel`; fall back to the working directory if not a git repo). Does `CLAUDE.md` exist at the root? Do any workflow artifacts already exist (any artifact named in the block below, or folder CLAUDE.md files from an earlier run)? Does a non-default layout exist — design docs living under other paths the user names or you find?
-2. **Interview.** Ask which optional layers the project wants (multi-select): `OPEN-QUESTIONS.md` (rulings captured as they are made; without it they live in the conversation until planned), `CONTEXT.md` (domain glossary), `docs/adr/` (decision snapshots), `TODO.md` (the session resume anchor `session-sync` re-grounds from, plus a machine-kept task queue of pending gate work — every plan/build item a row with its commit, so nothing is re-derived; default on). The three `docs/` phase folders (design, plan, build) are not optional: they are the phase artifacts themselves.
+1. **Detect.** Find the project root (`git rev-parse --show-toplevel`; fall back to the working directory if not a git repo). Does `CLAUDE.md` exist at the root? Do any workflow artifacts already exist (any artifact named in the block below, or folder CLAUDE.md files from an earlier run)? Does a non-default layout exist for the workflow artifacts?
+2. **Interview.** Ask which optional layers the project wants (multi-select): `OPEN-QUESTIONS.md` (rulings captured as they are made; without it they live in the conversation until planned), `CONTEXT.md` (domain glossary), `docs/adr/` (decision snapshots), `TODO.md` (the session resume anchor `session-sync` re-grounds from, plus a machine-kept task queue of pending gate work — every plan/build item a row with its commit, so nothing is re-derived; default on). The two `docs/` phase folders (plan, build) are not optional: they are the phase artifacts themselves.
 3. **Present findings and the writes.** Show exactly what will be written: the block carrying only the chosen layers' lines plus any named-decline lines, and the per-folder CLAUDE.md files for the chosen layers' folders. If an existing layout diverges from the defaults, adapt paths to reality rather than imposing the defaults.
 4. **Write.** Root `CLAUDE.md`: add the `## Workflow docs` section, or update it in place if one exists — never duplicate it, never overwrite surrounding user content; if the root has no `CLAUDE.md`, ask before creating it. Folders: create the artifact folders and write each folder's CLAUDE.md from the templates below; an existing folder CLAUDE.md updates in place with the same never-overwrite rule. Declined layers get no artifact line, no folder, and no template; references to a declined layer drop from the remaining lines and templates, rewording where a bare drop breaks the sentence. Every declined optional layer also earns one named-decline line at the block's end (forms below): each has a writer that fires from the workflow's own momentum (rulings, gate advances, session ends, term resolutions), and the always-loaded block is where that writer meets a standing refusal instead of recreating the file.
 5. **Stop.** Report what was written. Do not create artifact files, do not start any workflow phase.
@@ -22,14 +22,13 @@ Adapt paths to the detected layout; keep one line per artifact.
 ```markdown
 ## Workflow docs
 
-This project uses the 4-phase workflow (Design → Plan → Build → Review). **Retire a feature's consumables the moment its Review passes**: durable content flows home first (decisions → ADR, as-built deltas → design, criteria → tests), then deletion; one commit per deletion. Each artifact folder's CLAUDE.md states its conventions. Paths in this block override the defaults the workflow skills name.
+This project uses the 4-phase workflow (Design → Plan → Build → Review). **Retire a feature's consumables the moment its Review passes**: durable content flows home first (decisions → ADR, criteria → tests), then deletion; one commit per deletion. Each artifact folder's CLAUDE.md states its conventions. Paths in this block override the defaults the workflow skills name.
 
 One feature's flow: rulings land in `OPEN-QUESTIONS.md` → plan into `docs/plan/` → brief and build in `docs/build/` → Review passes → consumables retire. Status homes: structure and order → `docs/plan/INDEX.md`; briefed and built → `docs/build/INDEX.md`; current phase → the feature row in `TODO.md`; mid-build detail → the ledger; history → git.
 
 - `OPEN-QUESTIONS.md` — the design capture surface: rulings land as they are made; settled entries leave once recorded. [optional layer]
 - `CONTEXT.md` — the domain glossary. [optional layer]
 - `TODO.md` — the task queue + session resume anchor. [optional layer]
-- `docs/design/` — canonical design; specs derive from these.
 - `docs/adr/` — decision snapshots. [optional layer]
 - `docs/plan/` — specs + plans + `INDEX.md` (consumable).
 - `docs/build/` — briefs + ledger + `INDEX.md` + `implementation-notes.md` (consumable).
@@ -47,16 +46,6 @@ When an optional layer is declined, append its named-decline line to the block:
 ## The folder templates
 
 Write one per artifact folder from the templates below; declined layers get no folder and no file.
-
-`docs/design/CLAUDE.md`:
-
-```markdown
-# docs/design/ — canonical design docs
-
-Settled, user-approved design lives here. Determined-only: no open or provisional markers (opens belong to `OPEN-QUESTIONS.md`). The same fact reads the same in every doc that touches it; a change updates every affected doc in the same pass. Derived digests (summaries, overviews, reference cards) are not design docs: never written here. When the user asks for one, it lives outside this folder as an external convenience doc.
-
-Index the folder's docs in this file as they land: a `| Doc | Scope |` table, one row per doc.
-```
 
 `docs/adr/CLAUDE.md` (only when chosen):
 

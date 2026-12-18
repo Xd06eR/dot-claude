@@ -24,7 +24,7 @@ My git-tracked agent harness for Claude Code.
 
 The pipeline in order: `setup-workflow` once per project · `session-sync` at session start and end · then per feature: grill-me / grill-with-docs → plan-from-design → build-brief → build-feature → (code-review, as needed). Each step's trigger and mechanics live in its skill's description and body.
 
-**Layers are optional; the rest are phase artifacts:** `OPEN-QUESTIONS.md`, `CONTEXT.md`, `TODO.md` (default on), `docs/adr/` are adopted per project as needed; `docs/design/`, `docs/plan/`, `docs/build/` are filled by the pipeline as work reaches each phase.
+**Layers are optional; the rest are phase artifacts:** `OPEN-QUESTIONS.md`, `CONTEXT.md`, `TODO.md` (default on), `docs/adr/` are adopted per project as needed; `docs/plan/`, `docs/build/` are filled by the pipeline as work reaches each phase.
 
 ## The four workflow paths
 
