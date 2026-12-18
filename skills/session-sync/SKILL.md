@@ -1,12 +1,12 @@
 ---
 name: session-sync
-description: "Sync sessions: §Start re-grounds from TODO.md; §End captures state to TODO.md and PROGRESS-LOG.md."
+description: "Sync sessions: §Start re-grounds from TODO.md; §End captures state to TODO.md."
 disable-model-invocation: true
 argument-hint: <start | end>
 origin: custom
 ---
 
-Bridge two sessions: §Start re-grounds at the beginning of one, §End captures state before one dies. This skill writes `TODO.md` and `PROGRESS-LOG.md`.
+Bridge two sessions: §Start re-grounds from `TODO.md` at the beginning of one, §End captures state into `TODO.md` before one dies.
 
 Run the section the argument names: `start` → §Start, `end` → §End; the rest of the message is context for that section. A missing or unclear argument runs §Start (read-only apart from the step-1 pull): a mistaken §End is the only irreversible failure here — it rewrites a real resume block into an empty one.
 
@@ -29,13 +29,10 @@ Read enough to echo state accurately, then wait.
 ## §End — ending a session
 
 1. **Rewrite `TODO.md`'s "▶ Next-session resume" block** per the TODO.md format below. This block is the only part of `TODO.md` that gets rewritten.
-2. **Condense mechanically.** If `TODO.md` exceeds ~250 lines OR ~10 KB, fold still-relevant old material into the resume block now, not when someone notices. Line counts miss prose walls; the byte threshold is the backstop for that failure shape.
-3. **Verify capture before logging.** If the session produced design rulings, confirm each one landed in `OPEN-QUESTIONS.md`, an ADR, or `DESIGN.md` for visual decisions. The log entry records the session; it is not the capture net for rulings.
-4. **Append to `PROGRESS-LOG.md`**, one dated entry: what was decided and why. Record the number or constraint that killed each alternative, rejected proposals with their reasons, and corrections the user made mid-discussion. The outcome lives in the state docs; the reasoning lives here.
-5. **Condense mechanically.** If `PROGRESS-LOG.md` exceeds ~750 lines OR ~75 KB, delete the oldest whole entries down under ~500 lines / ~50 KB, so an ordinary session's appends don't re-trigger the trim. Confirm the outgoing entries are committed first; uncommitted entries are committed before the trim. Deletion hands the verbatim to git history, which is the archive; the file is the recent window. No archive file, no marker line.
-6. **Cross-check consistency.** `TODO.md` against `OPEN-QUESTIONS.md` and the two INDEXes — no gaps, statuses consistent: each feature row names its current phase action (plan / build / review), a `#NN` reference resolves to a live register entry (settled entries retire), every actionable register entry (above all BLOCKED ones) has a task row (write the missing ones), and the INDEXes carry no feature the task table lacks, nor the reverse.
-7. **Commit and push the captured docs.**
-8. **Confirm** the next session has everything it needs, and it is safe to compact or let the session die.
+2. **Verify ruling capture.** If the session produced design rulings, confirm each one landed in `OPEN-QUESTIONS.md`, an ADR, or `DESIGN.md` for visual decisions.
+3. **Cross-check consistency.** Check `TODO.md` against `OPEN-QUESTIONS.md` and any existing `docs/plan/INDEX.md` and `docs/build/INDEX.md` — no gaps, statuses consistent: each feature row names its current phase action (plan / build / review), every actionable register entry (above all BLOCKED ones) has a task row (write the missing ones), and the INDEXes carry no feature the task table lacks, nor the reverse. Before judging any `#NN` reference stale or retiring its row, report what matched: a live entry keeps its row, a settled entry retires with its row, and zero matches (including a missing `OPEN-QUESTIONS.md`) is flagged to the user as unresolved.
+4. **Commit and push the captured docs.**
+5. **Confirm** the next session has everything it needs, and it is safe to compact or let the session die.
 
 ## TODO.md format
 
@@ -65,5 +62,5 @@ The shape, on a project mid-flight (feature rows at three lifecycle stages, plus
 - **One task per row**, one bounded action each. Open-question items reference their entry (`#NN`).
 - **Pri:** P0 critical path (blocks build) · P1 important, do soon · P2 improvement/housekeeping. **Effort:** trivial / easy / medium / hard.
 - **Gate is required.** `—` means pickable; anything else names why the row is not pickable (a blocker, or the trigger that has not fired). §Start reads the Gate column to classify. Never infer from prose.
-- The task table is edited in place as tasks open, move, and close.
+- The task table is edited in place as tasks open and move, and each row is deleted when its task closes (a feature row at Review-pass). Cells stay terse: one bounded action plus its durable pointer (`#NN`, ADR, or ledger); status history lives in the ledger or git.
 - Don't-re-litigate decisions are NOT a section here: they live in `docs/adr/`.

@@ -10,7 +10,7 @@ Write the workflow's document conventions into the project: the block into the r
 ## Process
 
 1. **Detect.** Find the project root (`git rev-parse --show-toplevel`; fall back to the working directory if not a git repo). Does `CLAUDE.md` exist at the root? Do any workflow artifacts already exist (any artifact named in the block below, or folder CLAUDE.md files from an earlier run)? Does a non-default layout exist — design docs living under other paths the user names or you find?
-2. **Interview.** Ask which optional layers the project wants (multi-select, two groups). Design surface: `OPEN-QUESTIONS.md` (rulings captured as they are made; without it they live in the conversation until planned), `CONTEXT.md` (domain glossary), `docs/adr/` (decision snapshots). Continuity: `TODO.md` (the session resume anchor `session-sync` re-grounds from, plus a machine-kept task queue of pending gate work — every plan/build item a row with its commit, so nothing is re-derived; default on), `PROGRESS-LOG.md` (the reasoning trail: decisions, rejected options, corrections). The three `docs/` phase folders (design, plan, build) are not optional: they are the phase artifacts themselves.
+2. **Interview.** Ask which optional layers the project wants (multi-select): `OPEN-QUESTIONS.md` (rulings captured as they are made; without it they live in the conversation until planned), `CONTEXT.md` (domain glossary), `docs/adr/` (decision snapshots), `TODO.md` (the session resume anchor `session-sync` re-grounds from, plus a machine-kept task queue of pending gate work — every plan/build item a row with its commit, so nothing is re-derived; default on). The three `docs/` phase folders (design, plan, build) are not optional: they are the phase artifacts themselves.
 3. **Present findings and the writes.** Show exactly what will be written: the block carrying only the chosen layers' lines plus any named-decline lines, and the per-folder CLAUDE.md files for the chosen layers' folders. If an existing layout diverges from the defaults, adapt paths to reality rather than imposing the defaults.
 4. **Write.** Root `CLAUDE.md`: add the `## Workflow docs` section, or update it in place if one exists — never duplicate it, never overwrite surrounding user content; if the root has no `CLAUDE.md`, ask before creating it. Folders: create the artifact folders and write each folder's CLAUDE.md from the templates below; an existing folder CLAUDE.md updates in place with the same never-overwrite rule. Declined layers get no artifact line, no folder, and no template; references to a declined layer drop from the remaining lines and templates, rewording where a bare drop breaks the sentence. Every declined optional layer also earns one named-decline line at the block's end (forms below): each has a writer that fires from the workflow's own momentum (rulings, gate advances, session ends, term resolutions), and the always-loaded block is where that writer meets a standing refusal instead of recreating the file.
 5. **Stop.** Report what was written. Do not create artifact files, do not start any workflow phase.
@@ -29,7 +29,6 @@ One feature's flow: rulings land in `OPEN-QUESTIONS.md` → plan into `docs/plan
 - `OPEN-QUESTIONS.md` — the design capture surface: rulings land as they are made; settled entries leave once recorded. [optional layer]
 - `CONTEXT.md` — the domain glossary. [optional layer]
 - `TODO.md` — the task queue + session resume anchor. [optional layer]
-- `PROGRESS-LOG.md` — the append-only session log. [optional layer]
 - `docs/design/` — canonical design; specs derive from these.
 - `docs/adr/` — decision snapshots. [optional layer]
 - `docs/plan/` — specs + plans + `INDEX.md` (consumable).
@@ -43,7 +42,6 @@ When an optional layer is declined, append its named-decline line to the block:
 - `OPEN-QUESTIONS.md` is not adopted: rulings live in the conversation until planned.
 - `CONTEXT.md` is not adopted: no domain glossary is kept; use the vocabulary the code and docs already carry.
 - `TODO.md` is not adopted: no task queue is kept. Pending work is derived from the current docs against `docs/plan/` and the code, planning works on the merged current design, and resume after a break reads the ledger, the INDEXes, and git history.
-- `PROGRESS-LOG.md` is not adopted: no session log.
 - `docs/adr/` is not adopted: no decision snapshots are written; the why stays in the design discussion and git history.
 
 ## The folder templates

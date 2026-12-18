@@ -6,7 +6,7 @@ origin: custom
 
 The live register of design questions still in flight. One register per project (default `OPEN-QUESTIONS.md` at the project root; the project's `CLAUDE.md` may name another path), created lazily on the first ruling or question it needs to hold: never park rulings in another file.
 
-The register is a state document holding live items only. An entry leaves the register once its rulings are settled and any qualifying ADRs are written. The reasoning narrative of a session belongs to `PROGRESS-LOG.md` when the project keeps one.
+The register is a state document holding live items only. An entry leaves the register once its rulings are settled and any qualifying ADRs are written.
 
 ## Status legend
 
