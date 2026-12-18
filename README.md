@@ -43,11 +43,9 @@ Every skill and agent carries its primary source in frontmatter `origin` (`custo
 - [deepseek-harness](https://github.com/deepseek-ai/deepseek-harness)
 - [ECC](https://github.com/affaan-m/ECC)
 - [gstack](https://github.com/garrytan/gstack)
-- [impeccable](https://github.com/pbakaus/impeccable)
-- [mattpocock/skills](https://github.com/mattpocock/skills)
+- [mattpocock](https://github.com/mattpocock/skills)
 - [pstack](https://github.com/cursor/plugins/tree/main/pstack)
 - [reverse-skill](https://github.com/zhaoxuya520/reverse-skill)
-- [taste-skill](https://github.com/Leonxlnx/taste-skill)
 
 Upstream changes are adoption candidates, gated per the adoption review in [CANON.md](CANON.md#2-adopting-and-extracting-components).
 
