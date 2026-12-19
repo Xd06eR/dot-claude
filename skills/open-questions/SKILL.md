@@ -1,18 +1,16 @@
 ---
 name: open-questions
-description: Capture live design questions and rulings in OPEN-QUESTIONS.md as they are made, then distill an approved spec when the design settles. Use when a design discussion produces rulings, open questions, or rejected options.
+description: Maintain OPEN-QUESTIONS.md as the project's design register. Use when design questions or rulings arise or change, when a design settles, or when a spec's build passes review.
 origin: custom
 ---
 
-Write each open design question and its ruling to `OPEN-QUESTIONS.md` as it is made.
-
-Create `OPEN-QUESTIONS.md` at the project root lazily, on the first question it needs to hold.
+Create `OPEN-QUESTIONS.md` at the project root on its first question, ruling, or approved spec.
 
 When exploring the codebase, read `GLOSSARY.md` (if it exists) so questions and rulings use the project's domain language, and respect ADRs in the area you're touching.
 
 ## Entry format
 
-One entry per question, numbered stably (`#NN`, never reused):
+One entry per question. Assign the highest `#NN` in `OPEN-QUESTIONS.md` plus one, starting at `#01`. Once assigned, an entry keeps its number until it is deleted:
 
 ```markdown
 ## <NN>. <Question>
@@ -21,30 +19,36 @@ One entry per question, numbered stably (`#NN`, never reused):
 
 **Ruling:** <the decision and why, or "open">
 
-**Blocked by:** #MM or <external gate>
+**Depends on:** <all #MM references whose rulings constrain this one>
+
+**Blocked by:** <external gates>
 
 **Rejected:** <option and why it lost>
 ```
 
-Omit `Blocked by` when unblocked and `Rejected` when no real alternative was ruled out.
+Omit `Depends on` when the entry is independent, `Blocked by` when no external gate blocks it, and `Rejected` when no real alternative was ruled out.
 
 ## During the discussion
 
-- **Write as you go.** Add each question when it opens and record its ruling the moment the user answers. Never batch rulings to the end of a round or session.
+- **Write as you go.** Add each question when it opens and record its ruling the moment the user answers. Never defer capture to the next round or session.
 - **Keep current truth.** Rewrite an entry in place as the discussion moves. When a new ruling replaces an earlier one, record the earlier option under `Rejected` with the reason it lost.
-- **Fold, don't fork.** If a new question is the same question as an open entry, fold it into that entry (`folds #NN`) instead of opening a duplicate.
-- **Unblock dependents.** When a question settles, check every entry with `Blocked by` pointing at it and revisit those questions against the answer just reached.
+- **Fold, don't fork.** Reuse an existing entry when it already owns the same design question. To merge duplicate entries, keep the earlier one, move any unique content into it with a `folds #NN` note, update references, and delete the later entry.
+- **Propagate rulings.** When a ruling is made or changed, revisit every entry whose `Depends on` names that entry and every live spec whose `Source entries` list includes it. Record the user's revised rulings and rejections. After the user approves a revised spec, replace its stored text with the exact newly approved version.
 
 ## Settlement: approve and store the spec
 
-When `grill-me` reports the frontier empty and the user confirms shared understanding:
+When `grill-me` reaches an empty frontier and the user confirms shared understanding:
 
-1. **Check readiness.** Every entry for the feature has a ruling and none is still blocked. Return to grilling on any gap.
+1. **Check readiness.** Name every source entry whose rulings this spec carries. No source entry or entry in its dependency chain may have `Ruling: "open"` or a `Blocked by` field. Return to grilling for open decisions; wait for external gates.
 2. **Record qualifying ADRs.** Call the Skill tool with "domain-modeling".
 3. **Present the spec in the conversation** using this structure:
 
    ```markdown
-   ## <feature>
+   ## Spec: <name>
+
+   ### Source entries
+
+   - #NN
 
    ### Intent
 
@@ -52,11 +56,11 @@ When `grill-me` reports the frontier empty and the user confirms shared understa
 
    ### Requirements
 
-   - <capability or outcome callers rely on>
+   - <capability or outcome users or callers rely on>
 
    ### Behaviors
 
-   #### <scenario>
+   #### <scenario name>
 
    Given <observable starting state>
 
@@ -76,10 +80,12 @@ When `grill-me` reports the frontier empty and the user confirms shared understa
 
    - <explicit exclusion>
 
-   ### Decisions
+   ### ADRs
 
    - ADR-NNNN: <pointer>
    ```
 
-4. **Approve and build.** Iterate until the user approves the spec, write the exact approved text to `OPEN-QUESTIONS.md`, then point the user at `build-feature <feature>`. New product or behavior rulings return to this register; the user approves spec changes.
-5. **Close after review.** Confirm its behaviors live in tests and its qualifying decisions live in ADRs. After the feature passes review, delete its spec section and source entries. Keep `OPEN-QUESTIONS.md` even when no live content remains.
+   Omit `ADRs` when no ADR governs the spec.
+
+4. **Approve and hand off.** Iterate until the user approves the spec, write the exact approved text to `OPEN-QUESTIONS.md`, then point the user at `build-feature` with the spec name.
+5. **Close after review.** A spec's build passes review only when its behaviors have passing tests, every acceptance criterion is verified on its named execution surface, and its qualifying decisions live in ADRs. Then delete the spec and any of its source entries not referenced by another live spec or entry. Keep `OPEN-QUESTIONS.md` even when no live content remains.
