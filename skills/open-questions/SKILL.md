@@ -1,62 +1,85 @@
 ---
 name: open-questions
-description: Maintain the project's live register of open design questions and their rulings (OPEN-QUESTIONS.md). Use when a design discussion produces rulings, open questions, or rejected options.
+description: Capture live design questions and rulings in OPEN-QUESTIONS.md as they are made, then distill an approved spec when the design settles. Use when a design discussion produces rulings, open questions, or rejected options.
 origin: custom
 ---
 
-The live register of design questions still in flight. One register per project (default `OPEN-QUESTIONS.md` at the project root; the project's `CLAUDE.md` may name another path), created lazily on the first ruling or question it needs to hold: never park rulings in another file.
+Write each open design question and its ruling to `OPEN-QUESTIONS.md` as it is made.
 
-The register is a state document holding live items only. An entry leaves the register once its rulings are settled and any qualifying ADRs are written.
+Create `OPEN-QUESTIONS.md` at the project root lazily, on the first question it needs to hold.
 
-## Status legend
-
-Entry-level statuses:
-
-- 🟡 **OPEN** — no ruling yet
-- 🟢 **RULED** — all sub-questions ruled, entry not yet retired
-- ⛔ **BLOCKED** — cannot proceed; name the gate (user-time, a dependency, something external)
-
-Per-ruling marker:
-
-- ⚠️ **PROVISIONAL** — the ruling is recorded, but one of its inputs comes from a question still open. Written inline as `⚠️ PROVISIONAL — depends on #NN Q#`, naming the question, not just the entry. It blocks that ruling alone from retiring while the rest of its entry proceeds, and it is the pointer for the reverse sweep.
-
-There is deliberately no DONE status. A settled entry is deleted, so the status would never rest on anything; a terminal state invites entries to linger in the live file.
-
-The glyph is a coarse headline; the real gate for retiring an entry is every ruling being free of ⚠️ PROVISIONAL markers.
+When exploring the codebase, read `GLOSSARY.md` (if it exists) so questions and rulings use the project's domain language, and respect ADRs in the area you're touching.
 
 ## Entry format
 
-One entry per question, numbered stably (#NN).
-
-This is the one artifact where design and context may be entangled: an entry may sprawl, hold competing options, and carry half-answered sub-questions while open.
-
-Compaction happens at retirement, never before: compressing an entry mid-flight destroys the material the ruling will be built from.
+One entry per question, numbered stably (`#NN`, never reused):
 
 ```markdown
-## <NN>. <Question title>
+## <NN>. <Question>
 
-**Status:** 🟡 OPEN
+**Context:** <what forces the decision>
 
-**Context:** <what forces the question — the defect, constraint, or gap it names>
+**Ruling:** <the decision and why, or "open">
 
-- R1: <the current decision> — <the reason that won>
-- R2: <another settled sub-point> — <why>  ⚠️ PROVISIONAL — depends on #MM Q3
-- Rejected: <option> — <the reason that killed it>
+**Blocked by:** #MM or <external gate>
 
-**Open:** <numbered Q1, Q2, … — sub-questions still in play; when one resolves, point it at the R# that settled it rather than deleting it>
+**Rejected:** <option and why it lost>
 ```
 
-An entry with related neighbors may add an **Interaction:** block naming which entry owns which neighboring question and what pauses what: the reverse sweep finds marked dependencies, but ownership boundaries between entries live here.
+Omit `Blocked by` when unblocked and `Rejected` when no real alternative was ruled out.
 
-## Discipline
+## During the discussion
 
-- **Write as you go.** A ruling lands in its entry the moment it is ruled: one sub-item decided, one edit applied. Never batch rulings to the end of the discussion or the session; a ruling that lives only in conversation is one compact away from lost.
-- **Number rulings stably (R1, R2, …).** The id is how everything else names the ruling: supersession pointers and resolved open items all reference it. R-numbers are entry-local: inside the entry cite as `R4`; from anywhere else cite as `#NN R4`.
-- **Supersede by strikethrough.** When a new ruling replaces an old one, strike the old line and point at the new (`~~R4: …~~ SUPERSEDED → R9`); never delete it and never silently rewrite it. The struck text stops the old option being re-proposed next session, and it is the raw material an ADR's Considered options draws from. For a partial amendment, strike only the affected clause.
-- **Fold, don't fork.** When a new question is the same topic as an open entry, fold it in and note the fold (`folds #NN`): entry numbers are never reused, and the note is what keeps references to the folded entry resolving.
-- **Mark PROVISIONAL** any ruling whose inputs come from a question still open, including an open question inside the same entry. Mark it as the ruling is written: a ruling recorded as confirmed reads as confirmed in every later session, and nothing re-derives what it leaned on.
-- **Sweep the reverse direction** when a question is ruled: grep `depends on` for its number, re-check every marked ruling against the answer just reached, and clear the marker or restate what still blocks it. Clearing is a required step, not a courtesy: a marker left standing after its dependency lands blocks an entry that should retire.
-- **Rejected options earn a line only when real.** Record a rejection when the option is plausible enough to be proposed again; a rejection nobody would ever revisit needs no record.
-- **Prune trigger.** If the register exceeds ~1,500 lines OR ~100 KB, run a prune sweep: retire what is settled, drop what is stale, restate what still matters. Sprawl while open is legitimate, so the threshold is loose; the byte half exists because line counts miss prose walls.
-- **Entries leave when settled.** Write any qualifying ADRs first, then delete a fully settled entry; a partially settled entry stays, holding only its open or PROVISIONAL rulings. Nothing is archived into the register.
-- When the project keeps a `TODO.md`, actionable entries (above all BLOCKED ones) also surface there as task rows referencing the entry number, written by `session-sync`. The register holds the design detail, `TODO.md` holds the pick-next menu.
+- **Write as you go.** Add each question when it opens and record its ruling the moment the user answers. Never batch rulings to the end of a round or session.
+- **Keep current truth.** Rewrite an entry in place as the discussion moves. When a new ruling replaces an earlier one, record the earlier option under `Rejected` with the reason it lost.
+- **Fold, don't fork.** If a new question is the same question as an open entry, fold it into that entry (`folds #NN`) instead of opening a duplicate.
+- **Unblock dependents.** When a question settles, check every entry with `Blocked by` pointing at it and revisit those questions against the answer just reached.
+
+## Settlement: approve and store the spec
+
+When `grill-me` reports the frontier empty and the user confirms shared understanding:
+
+1. **Check readiness.** Every entry for the feature has a ruling and none is still blocked. Return to grilling on any gap.
+2. **Record qualifying ADRs.** Call the Skill tool with "domain-modeling".
+3. **Present the spec in the conversation** using this structure:
+
+   ```markdown
+   ## <feature>
+
+   ### Intent
+
+   <restate the user's goal and the problem they are solving in your own words>
+
+   ### Requirements
+
+   - <capability or outcome callers rely on>
+
+   ### Behaviors
+
+   #### <scenario>
+
+   Given <observable starting state>
+
+   When <user or caller action>
+
+   Then <observable result>
+
+   ### Invariants and constraints
+
+   - <exact limits, compatibility, security, and caller-facing contracts>
+
+   ### Acceptance criteria
+
+   - <behavior or requirement> → <pass/fail check, execution surface, and proof required>
+
+   ### Out of scope
+
+   - <explicit exclusion>
+
+   ### Decisions
+
+   - ADR-NNNN: <pointer>
+   ```
+
+4. **Approve and build.** Iterate until the user approves the spec, write the exact approved text to `OPEN-QUESTIONS.md`, then point the user at `build-feature <feature>`. New product or behavior rulings return to this register; the user approves spec changes.
+5. **Close after review.** Confirm its behaviors live in tests and its qualifying decisions live in ADRs. After the feature passes review, delete its spec section and source entries. Keep `OPEN-QUESTIONS.md` even when no live content remains.
