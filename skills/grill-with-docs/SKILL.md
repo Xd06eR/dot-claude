@@ -5,4 +5,4 @@ disable-model-invocation: true
 origin: mattpocock
 ---
 
-Call the Skill tool three times, for "grill-me", "domain-modeling", and "open-questions".
+Read [grill-me](../grill-me/SKILL.md) and follow it. Call the Skill tool twice, for "domain-modeling" and "open-questions".
