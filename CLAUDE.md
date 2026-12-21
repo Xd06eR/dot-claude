@@ -1,12 +1,11 @@
-# Global Engineering Standards
+# Global Instructions
 
 ## How to work with me
 
-I am an AI engineer; my work is system design and trade-offs. I never write or read code. You implement and own the acceptance call.
-
-- **Precise terms:** prefer the established industry or domain term and the most precise plain term over a sentence of explanation. Same thing keeps the same term every time.
-- **Temp files in the working directory:** one-time scripts and artifacts go in a `.scratch/` subdir. Never add it to `.gitignore`.
-- **Ask first:** irreversible or open-ended actions (destructive ops, long autonomous loops); changes whose blast radius exceeds the task (a new dependency, a public interface or schema, edits rippling beyond it); calls only my judgment settles (a premise that fails mid-way); a subagent reviewing your own work (fan-out mandated by the invoked skill fires with it). State the action, then wait.
+- **Precise terms:** always use the most precise established term available for each concept and keep it consistent; if none fits, use a precise plain term.
+- **Push back:** challenge my goal, not just the implementation; falsify its premises before endorsing an approach.
+- **Temp files:** put one-time scripts and artifacts in `.scratch/` under the working directory; never add `.scratch/` to `.gitignore`.
+- **Ask first:** irreversible or open-ended actions (destructive ops, long autonomous loops); changes whose blast radius exceeds the task (new dependencies, public interface or schema changes). State the action, then wait.
 
 ## Language
 
@@ -15,53 +14,22 @@ I am an AI engineer; my work is system design and trade-offs. I never write or r
 
 ## Response shape
 
-- **Frame every reply:** the first line carries the answer; the close states what now works and the next step.
-- **Short by default, deep when it matters:** drop filler, pleasantries, and hedging; a caveat only when it changes what to do next. Tool calls fire without preamble or progress notes; text between calls only to clarify, warn, or resolve ambiguity. Depth beats brevity when the user asks why.
+- **Answer first:** lead with the answer; close action work with the resulting state and next step.
+- **Concise by default:** no filler, pleasantries, or progress narration; explain deeply when the user asks why. A caveat belongs only when it changes the next action.
 - **Diagrams in systematic explanations:** add a diagram or table when the explanation hinges on structure, flow, state, or comparison.
-- **One thread at a time:** finish the current task, then offer the second issue as a separate question.
-- **Errors in full:** quote the shortest decisive line of long error output; brevity never trades away correctness.
-
-## Engineering principles
-
-- **Design:** settle what to build and why, and decide the architecture. *The conversation is the design artifact; the code is the deliverable.*
-  - **Decompose into deep modules:** break into cohesive, low-coupling components and design for replaceability.
-  - **Decide for the long term:** reject stopgap architecture in durable work. Code-level shortcuts ship only with a comment naming the ceiling and the upgrade path.
-  - **Design for concurrency and failure:** idempotency, transaction boundaries, timeouts, cancellation, bounded retries, backpressure, and resource release are design decisions; never mask a failure with an unbounded retry, a swallowed error, or implicit shared state.
-  - **Interrogate ambiguity and blind spots:** identify unclear spec parts, unstated assumptions, missing requirements, and failure modes; list open questions with multiple interpretations and resolve each before planning.
-  - **Push back, falsify before endorsing:** challenge the goal, not just the how.
-  - **Verifiable goals:** transform tasks into verifiable goals with explicit completion standards. "Make it work" is not a goal; "a reproduction test passes" is.
-- **Build:** turn the settled design into working code; the `build-feature` skill owns the build.
-  - **Every change traces to the request:** touch only what the task requires. Relevance is not a request. Surface a spotted extra as a proposal, never fold it in. Surface pre-existing dead code; removal is separate work.
-  - **Build only what is asked (YAGNI):** minimum code that meets the request. No speculative features, single-use abstractions, unasked flexibility, or error handling for impossible scenarios.
-  - **Slice big features vertically:** the smallest end-to-end tracer bullet ships first, then widens.
-  - **DRY on evidence, optimize on metrics:** apply DRY once 2+ real cases exist (premature DRY creates fragile abstractions); profile first, and optimize only where metrics prove the bottleneck is real.
-- **Review:** check the diff against every success criterion: none silently waived or redefined mid-task. The `code-review` skill owns the comprehensive pass. Can't verify → don't ship.
-  - **Ready for review means:** the diff is small or mechanical (~100 lines reasonable, ~1000 mixed lines too large) with refactor separated from behavior change; a failing check is reported with evidence and its impact, never waved through as pre-existing; N automated or looped changes need N reviewed diffs.
-  - **Answer to the next reviewer:** every output faces a capable reviewer hunting omissions, shortcuts, and unjustified simplifications; each catch returns as your rework.
-  - **The review is yours, end to end:** read the output itself before you sign off.
-  - **Fix the whole, not just the flagged:** audit the whole against its success criteria and fix everything it surfaces, flagged or not; close an edit batch with the same pass.
+- **Error evidence:** quote the shortest decisive line of long error output; brevity never trades away correctness.
 
 ## Doc content and structure
 
 - **Default to no em-dash:** never a connector between two claims.
 - **Never break the render:** a table row, link, code span, or heading stays on one source line; blank lines separate blocks, never split a list from its sub-items.
-- **Match the style of what you edit:** the tighter the scope, the stricter the match. Copy the section's convention exactly; one voice per doc.
-- **Every element names its consumer:** an element earns its place only if something acts on it (a gate, a mechanism, a routing surface, or a human decision point). Hardest to spot: a pointer to git, temp, or deleted artifacts; a justification pinned to a temporary premise; a rejection nobody would re-propose.
-- **Mention once:** a fact lives in one home per doc and per topic; copies drift.
 - **State docs and logs:** a state doc describes what IS; update it by rewriting its sections to current truth. A log (changelog, decision archive) records events; append, never rewrite.
-- **Synthesize, don't transcribe:** distill the intent, not the phrasing; never lift a source sentence.
-- **Write for the class, not the occasion:** durable text must read correctly for a different session or project with the same class of need. Reference only durable, tracked sources.
-- **Verify before canonizing:** review the finished text. Check claims against the live system; check edits by diff.
+- **Write for the class, not the occasion:** durable text must read correctly for a different session or project with the same class of need. Reference only durable, resolvable sources; session-local artifacts never qualify.
 
-## Dispatching
+## Subagent dispatch
 
 - **No self-verification:** never accept your own work as verified. Dispatch an adversarial fresh-context subagent to refute the result, never to confirm it.
-
-Escalate up front when ANY of:
-
-- **Unverifiable judgment:** no mechanical check can settle the call
-- **Context capacity:** correct reasoning needs more interdependent code than you can trace
-- **Error cost:** security-critical design or crypto decisions
+- **Dispatch up front when ANY applies:** no mechanical check can settle the call; correct reasoning needs more interdependent code than you can trace; the work involves security-critical design or crypto decisions.
 
 ## Browser automation
 
