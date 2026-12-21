@@ -6,38 +6,24 @@ argument-hint: What will the next session be used for?
 origin: custom
 ---
 
-Produce two prompts, written fresh from the current conversation state. The user pastes the first into `/compact`'s custom-instruction field and the second as the first message of the post-compact session.
+## 1. Compact instruction
 
-## The relevance gate
+Serve only the next session's purpose: the invocation argument, or current open work when omitted. A user-named purpose excludes other threads.
 
-The invocation names the next session's purpose; when none is given, the session's open work (unfinished tasks, active threads) names it. Everything you keep or write is filtered by that purpose: an item is kept only if the purpose needs it. A purpose the user names governs strictly — keep nothing for threads it does not touch.
+If the planned resume prompt and its re-ground sources can restore everything the purpose needs, recommend `/clear`; skip this section, or stop if no resume prompt is needed.
 
-If the purpose needs nothing from this session, recommend `/clear` over `/compact`: nothing to preserve means no pair.
+Write one `Keep:` line with at most 8 semicolon-separated clauses and 120 words. Keep only purpose-relevant details that the resume prompt and its re-ground sources cannot restore: undocumented decisions with compressed rationale, unresolved errors verbatim, and ephemeral constraints. Optionally end with `Focus on X`. Use a positive preserve-list without a Drop clause.
 
-## 1. Gather
+## 2. Resume prompt
 
-Gather the current state from the session's durable docs (state docs, todo files, plan files), not from memory.
+Write in the user's voice: "you" = the agent, "I" = the user. Include only:
 
-- Extract: the re-ground reads (which docs, in what order), the current task state (done, committed, verdicts), and the next task's gate.
-- Check the docs' sync state while gathering: a decision not yet in them is a Keep candidate only when the purpose depends on it.
+- Re-ground reads in order.
+- The next task and any hard gate.
+- Add only action-changing directives absent from loaded instructions and re-ground sources.
 
-## 2. The compact instruction
+Start at the next action rather than recapping completed work. At most 15 lines including blanks, with blank lines between blocks.
 
-One fenced block: a single `Keep:` line with a semicolon-separated compressed item list, optionally ending with `Focus on X` when one thread matters most, and nothing else. A positive preserve-list; there is no Drop clause (naming what to exclude drags it into the summarizer's context — absence is the drop mechanism).
+## 3. Present
 
-- Keep: the purpose's task state and gate; exact file paths the purpose needs; unresolved errors verbatim; a decision not yet in the docs whose outcome the purpose depends on, its rationale compressed to a clause, never a sentence.
-- Hard caps: at most 8 items, one compressed clause each. Count before presenting; over the cap, cut the weakest.
-
-## 3. The resume prompt
-
-One shape, written in the user's voice — "you" = the agent, "I" = the user; never third-person.
-
-- Re-ground reads: the durable docs, in read order.
-- The next task + its gate, stated as a hard condition where one exists.
-- Further directives as the session needs them (a warning, an ordering, a method note), within the same cap.
-- No restatements of always-loaded rules: the fresh session already carries them.
-- Output as one fenced block: blank line between blocks (e.g. a directive, a note, a numbered step), at most 15 lines including blanks.
-
-## 4. Present
-
-Present both blocks with a one-line usage note each.
+Present the compact instruction first when present, then the resume prompt, each in one fenced block with a one-line usage note. The compact instruction goes into `/compact`'s custom-instruction field; the resume prompt becomes the first message after `/compact` or `/clear`.
