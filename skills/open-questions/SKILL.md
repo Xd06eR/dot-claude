@@ -87,5 +87,5 @@ When `grill-me` reaches an empty frontier and the user confirms shared understan
 
    Omit `ADRs` when no ADR governs the spec.
 
-4. **Approve and hand off.** Iterate until the user approves the spec, write the exact approved text to `OPEN-QUESTIONS.md`, then point the user at `build-feature` with the spec name.
+4. **Approve and hand off.** Iterate until the user approves the spec, write the exact approved text to `OPEN-QUESTIONS.md`, then point the user at `implement-spec` with the spec name.
 5. **Close after review.** A spec's build passes review only when its behaviors have passing tests, every acceptance criterion is verified on its named execution surface, and its qualifying decisions live in ADRs. Then delete the spec and any of its source entries not referenced by another live spec or entry. Keep `OPEN-QUESTIONS.md` even when no live content remains.
