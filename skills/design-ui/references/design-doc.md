@@ -112,20 +112,6 @@ Document each value once and let consumers reference it. Do not define competing
 
 A preview, implementation, or review that contradicts the file is a finding to resolve with the user, not permission to rewrite the file silently.
 
-## Project instruction pointer
-
-When the user wants the project's agent instructions to enforce `DESIGN.md`, add or update a concise `## Design system` section in the project's `CLAUDE.md`:
-
-```markdown
-## Design system
-
-- Read `DESIGN.md` before making visual or UI decisions.
-- Follow its approved tokens, components, and visual direction, and flag mismatches during UI review.
-- Surface any requested departure and update `DESIGN.md` only with explicit user approval.
-```
-
-Update an existing design-system section in place rather than appending a duplicate.
-
 ## Confirmation and handoff
 
 Once the direction is settled and before implementation, summarize the decisions that will be recorded and identify any values supplied by the agent rather than explicitly chosen by the user.
