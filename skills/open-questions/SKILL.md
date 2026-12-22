@@ -31,6 +31,8 @@ Omit `Depends on` when the entry is independent, `Blocked by` when no external g
 ## During the discussion
 
 - **Write as you go.** Add each question when it opens and record its ruling the moment the user answers. Never defer capture to the next round or session.
+- **Design module boundaries.** When the shape of an interface is itself in question (how deep the module is, where the seam belongs, what the interface should expose), call the Skill tool with "codebase-design" for the vocabulary. It is the shared source of the module, interface, depth, seam, adapter, leverage and locality terms, and it is a reference to consult, not a session to run.
+- **Design for failure.** For designs involving concurrency or external effects, record the failure semantics: idempotency, transaction boundaries, timeouts, cancellation, bounded retries, backpressure, and resource release. Never mask failure with unbounded retries, swallowed errors, or implicit shared state.
 - **Keep current truth.** Rewrite an entry in place as the discussion moves. When a new ruling replaces an earlier one, record the earlier option under `Rejected` with the reason it lost.
 - **Fold, don't fork.** Reuse an existing entry when it already owns the same design question. To merge duplicate entries, keep the earlier one, move any unique content into it with a `folds #NN` note, update references, and delete the later entry.
 - **Propagate rulings.** When a ruling is made or changed, revisit every entry whose `Depends on` names that entry and every live spec whose `Source entries` list includes it. Record the user's revised rulings and rejections. After the user approves a revised spec, replace its stored text with the exact newly approved version.
