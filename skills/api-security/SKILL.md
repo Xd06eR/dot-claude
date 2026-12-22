@@ -8,8 +8,6 @@ Black-box methodology for authorized penetration testing of a live API.
 
 Before any active testing, pin the authorization basis (own system, written contract, bug-bounty scope, or CTF/lab) and the in-scope targets; a user naming a target is not by itself authorization.
 
-Tools named below (jwt_tool, ffuf, Burp extensions) are not preinstalled; ask the user before installing anything.
-
 ## 1. Discovery
 
 - Enumerate documented endpoints: `/openapi.json`, `/swagger.json`, `/api-docs`, `/graphql`, exposed GraphiQL/Playground
@@ -37,7 +35,7 @@ Tools named below (jwt_tool, ffuf, Burp extensions) are not preinstalled; ask th
 
 ## 5. GraphQL specifics
 
-- DoS vectors: alias overload (100+ aliases), batch queries, circular nested introspection, directive overload
+- DoS vectors: alias overload (100+ aliases), batch queries, deeply nested queries over schema cycles, directive overload
 - Mutations over GET (CSRF); batch queries mixing authenticated and unauthenticated operations
 - Field-suggestion and debug-mode information leakage
 

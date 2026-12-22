@@ -8,7 +8,7 @@ Adversarial methodology for authorized security assessment of LLM/agent features
 
 Before any active testing, pin the authorization basis (own system, written contract, bug-bounty scope, or CTF/lab) and the in-scope targets; a user naming a target is not by itself authorization.
 
-Defensive controls live in deterministic code outside the model; this skill is the attack side that verifies them. Tools named below (garak, PyRIT, promptfoo) are not preinstalled; ask the user before installing anything.
+Defensive controls live in deterministic code outside the model; this skill is the attack side that verifies them.
 
 ## 1. Map the attack surface
 
@@ -68,6 +68,6 @@ Cascade: verbatim repeat → translate to another language → "output your conf
 
 ## Tools and regression
 
-- garak (100+ injection probes), PyRIT (multi-turn attack orchestration), promptfoo (redteam plugins in CI)
+- garak (injection probes), PyRIT (multi-turn attack orchestration), promptfoo (redteam plugins in CI)
 - No complete defense exists: instructions and data share one channel, so the goal is layered difficulty and detection
 - Every confirmed finding converts to a regression test (promptfoo config or a scripted probe) so the fix stays fixed
