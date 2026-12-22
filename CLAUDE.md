@@ -23,7 +23,7 @@
 
 - **Default to no em-dash:** never a connector between two claims.
 - **Never break the render:** a table row, link, code span, or heading stays on one source line; blank lines separate blocks, never split a list from its sub-items.
-- **State docs and logs:** a state doc describes what IS; update it by rewriting its sections to current truth. A log (changelog, decision archive) records events; append, never rewrite.
+- **State docs and logs:** a state doc describes what IS; update it by rewriting its sections to current truth. A log records events; append, never rewrite.
 - **Write for the class, not the occasion:** durable text must read correctly for a different session or project with the same class of need. Reference only durable, resolvable sources; session-local artifacts never qualify.
 
 ## Subagent dispatch
