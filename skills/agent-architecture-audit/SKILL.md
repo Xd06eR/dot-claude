@@ -221,7 +221,3 @@ Audits should produce structured reports following this shape:
   ]
 }
 ```
-
-## Related skills
-
-- `security-auditor` agent — Security audit for code and configuration
