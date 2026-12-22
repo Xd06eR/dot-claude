@@ -19,7 +19,7 @@ Even without a design file, read the identity already present in the product: co
 
 Establish:
 
-- **Product:** what it does and what makes it distinct.
+- **Product:** what it does, what makes it distinct, and what a generic template could not claim.
 - **Audience:** who uses it, their context, expertise, and expectations.
 - **Surface job:** what someone must understand, believe, or accomplish.
 - **Content:** the real material, its density, and its important states.
@@ -33,9 +33,11 @@ State the direction as a **one-line Design Read**: the surface and audience, the
 
 ## Grill the design
 
-Interview the user until the decisions that change the artifact are settled. Ask questions whose answers alter the direction, comparison, or experiment, and give a recommended answer with each. Find facts in the repository or with available tools instead of asking the user for them.
+Interview the user until the decisions that change the artifact are settled. Ask two or three questions per round, chosen for how much their answers alter the direction, comparison, or experiment, and give a recommended answer with each. Find facts in the repository or with available tools instead of asking the user for them; assert the likely reading and invite correction rather than asking what evidence already answers.
 
-Do not turn unresolved product or preference choices into silent assumptions. Proceed on stated assumptions only when the user asks to continue without more discussion.
+The interview is done when every decision in the Establish list above is settled by the user or written as a stated assumption the user approved. Do not turn unresolved product or preference choices into silent assumptions. Proceed on stated assumptions only when the user asks to continue without more discussion.
+
+Recommendations come from the product's world, never from category fashion: never offer canned aesthetic lanes ("clean and minimal", "modern SaaS") as options.
 
 ## Explore the subject's world
 
