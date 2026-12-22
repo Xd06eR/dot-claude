@@ -41,7 +41,7 @@ Omit `Depends on` when the entry is independent, `Blocked by` when no external g
 
 When `grill-me` reaches an empty frontier and the user confirms shared understanding:
 
-1. **Check readiness.** Name every source entry whose rulings this spec carries. No source entry or entry in its dependency chain may have `Ruling: "open"` or a `Blocked by` field. Return to grilling for open decisions; wait for external gates.
+1. **Check readiness.** Name every source entry whose rulings this spec carries. No source entry or entry in its dependency chain may have `Ruling: "open"` or a `Blocked by` field. Every requirement, invariant, and constraint must map to one or more behaviors or acceptance criteria that cover its stated scope. Return to grilling for open decisions; wait for external gates.
 2. **Record qualifying ADRs.** Call the Skill tool with "domain-modeling".
 3. **Present the spec in the conversation** using this structure:
 
@@ -76,7 +76,7 @@ When `grill-me` reaches an empty frontier and the user confirms shared understan
 
    ### Acceptance criteria
 
-   - <behavior or requirement> → <pass/fail check, execution surface, and proof required>
+   - <behavior, requirement, invariant, or constraint> → <pass/fail check, execution surface, and proof required>
 
    ### Out of scope
 
