@@ -22,6 +22,6 @@ origin: custom
 | P2 | trivial | Sweep stale README badges | — |
 ```
 
-- **One task per row.** Keep each action bounded and each cell terse. `#NN` and ADR references are opaque pointers.
+- **One task per row.** Keep each action bounded and each cell terse. `#NN` (`OPEN-QUESTIONS.md` entry) and ADR references are opaque pointers.
 - **Pri:** P0 critical path · P1 important, do soon · P2 improvement/housekeeping. **Effort:** trivial / easy / medium / hard.
 - **Gate is required.** `—` means pickable; anything else names a blocker or an unmet trigger.

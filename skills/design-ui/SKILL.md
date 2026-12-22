@@ -37,4 +37,4 @@ Select one procedure from the request and read its reference in full. Build is t
 
 - Read the request, any supplied mockup, the relevant existing UI, and `DESIGN.md` when present before choosing a direction.
 - Read [references/design-doc.md](references/design-doc.md) only when the user asks to create, revise, or maintain `DESIGN.md`.
-- Write production UI in its repository location and disposable previews, comparison pages, screenshots, and standalone experiments under `.scratch/design-ui/` in the working project. Use a clearly marked temporary route only when an experiment must run inside the real application.
+- Write production UI in its repository location and disposable previews, comparison pages, screenshots, and standalone experiments under `.scratch/design-ui/` in the working project.
