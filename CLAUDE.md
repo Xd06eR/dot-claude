@@ -41,7 +41,6 @@ rtk is a token-optimized Bash proxy: its hook rewrites commands automatically. C
 
 ## Git
 
-- **Never run `git commit`, `git push`, destructive ops, or `gh` mutations.** Output exact commands as text for the user to run manually, one per line: no chaining (`&&`).
 - Stage files by name; never `git add -A` or `git add .`.
 - One logical change per commit; conventional-commits subject line only (body on request).
 - Resolve merge conflicts per hunk; never blanket-take `--ours`/`--theirs`.
