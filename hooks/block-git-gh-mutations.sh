@@ -5,15 +5,14 @@
 # Derived from Matt Pocock's block-dangerous-git.sh: https://github.com/mattpocock/skills/blob/main/skills/misc/git-guardrails-claude-code/scripts/block-dangerous-git.sh
 # Also rejects 'git -C <path>' (global-flag position only): it breaks the
 # allow-list prefix match and prompts the user; plain git runs allowed.
-# Greps the raw hook JSON directly: no jq/sed.
-# An embedded quote would truncate a sed capture and hide a dangerous tail.
+# Greps the raw hook JSON directly: no jq/sed (an embedded quote would
+# truncate a sed capture and hide a dangerous tail).
 # Patterns are word-anchored: near-misses like "gitcommittee" never block.
 # The bare 'push -f|--force' net is deliberately wider than the git-anchored
 # patterns: force-push stays blocked through flag-form evasions.
-# String literals inside a command match too (echo "git push") — rare, accepted.
 # Accident guardrail, not a security boundary.
 # Residuals, accepted: quoting/flag-order bypasses (git "push", git -P push)
-# and script-authoring false positives (heredocs containing git push).
+# and string-literal false positives (echo "git push", heredocs).
 INPUT=$(cat)
 GIT_GFLAGS='([[:space:]]+(-[cC][[:space:]]+\S+|--\S+=\S+))*'
 DANGEROUS_PATTERNS=(

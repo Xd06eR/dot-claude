@@ -1,8 +1,7 @@
 #!/bin/bash
 # PreToolUse(Agent) guardrail: every new subagent prompt must be authored
 # after loading the agent-dispatch skill in an earlier assistant turn;
-# the skill carries the prompt contract (goal, acceptance criteria,
-# report format, artifact clause).
+# the skill carries the prompt contract.
 # Scans the session transcript, via transcript_path in the hook input, since
 # the last compact summary (isCompactSummary: true). /clear starts a fresh
 # transcript and /compact drops loaded skill text, so only a compact summary
