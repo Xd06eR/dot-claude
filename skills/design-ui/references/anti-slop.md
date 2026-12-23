@@ -84,6 +84,16 @@ Use one coherent icon system already present in the project or deliberately sele
 
 Authored SVG is appropriate for diagrams, crisp geometry, real marks, and deliberate illustration. Do not use sketch-style geometry as a substitute for an asset the direction actually needs.
 
+### Source material before layout
+
+When the project supplies images, fonts, or clips, inspect the actual source set before assigning layout slots. Use the available image or browser tools and keep private material local.
+
+- **Images:** read the uncropped assets with their filenames and dimensions, using a contact sheet when it helps compare the set. Check aspect-ratio and scale extremes, identify details that deserve a closer view, and mark the subject bounds that must survive a crop.
+- **Fonts:** inspect the actual glyphs, weights, and variable axes with words the product really uses rather than judging the font by its name.
+- **Clips:** inspect the start, end, and representative frames, then play or scrub to verify the chosen poster or motion moment when tooling permits.
+
+Verify the actual crop at each meaningful viewport. When text sits over imagery, check the actual words against the actual crop and surface; a source-image swatch or token contrast does not prove the composed result. If a supplied media type cannot be inspected with the available tools, name that evidence gap instead of inferring its content from filenames.
+
 ## Copy and interface language
 
 Write from the user's side of the screen. Name what people control and recognize, not how the system is implemented.
@@ -117,5 +127,7 @@ Before shipping, ask:
 - What is the signature element, and does anything compete with it?
 - Which choices are deliberate risks, and what do they cost?
 - Did the first automatic palette, face, or layout survive without being challenged?
+
+When independent outputs from the same or different briefs are already available for comparison, inspect them side by side at matched desktop and narrow-screen sizes. Look beyond palette and layout for repeated headline formulas, unconstrained sample data and initial values, symbols, asset viewpoints, silhouettes, and first actions. Repeated product-required content and approved brand traits are intentional; repetition of choices that were free to vary is evidence of convergence. A new palette or mirrored layout does not clear that evidence. Derive the alternative from the subject's world rather than randomizing the choices. Do not generate extra outputs solely for this check; without an existing comparison set, the questions above are the bound.
 
 If the artifact remains category-interchangeable, revisit the direction rather than adding more decoration.

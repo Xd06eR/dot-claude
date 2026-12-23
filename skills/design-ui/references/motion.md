@@ -123,7 +123,11 @@ Check:
 - Animations stop and release resources on unmount or teardown.
 - Resizing and orientation changes do not break scroll distances or pinning.
 - Low-end and constrained-device behavior remains responsive.
-- Measure Core Web Vitals with the project's available tooling against LCP ≤ 2.5s, INP ≤ 200ms, and CLS ≤ 0.1; report any metric that could not be measured instead of claiming a performance pass.
+- Measure the Core Web Vitals that the changed motion can affect with the project's available tooling against LCP ≤ 2.5s, INP ≤ 200ms, and CLS ≤ 0.1; a performance audit measures all three. Report any required metric that could not be measured instead of claiming a performance pass. A local timing change does not require unrelated page-load metrics.
+
+When motion carries an important design promise or a claim concerns timing or interruption, capture the same URL, interaction, and region normally and with reduced motion. Use a continuous recording or frame strip. For sequences that animate, include the before, first animated, middle, last animated, and settled frames; an immediate reduced-motion change instead needs matched before and settled evidence, with no intermediate frames expected. Capture entrance and exit separately when both exist. Inspect available intermediate frames for occlusion, clipping, content swaps, interruption or reversal, and the final settled state. Keep each demonstrated sequence within one continuous run, never splice separate runs into one apparent interaction, and disclose any selected interval or playback-speed change.
+
+Compare matching normal and reduced-motion states. Reduced motion must reduce or remove nonessential spatial movement where present and avoid unnecessary delay while preserving state feedback and meaning. Scale the capture to the claim: a simple state transition needs no recording when its behavior can be checked directly. Without the necessary temporal evidence, leave the related motion claim unverified.
 
 For capture timing and validity when inspecting motion visually, follow [build.md](build.md).
 

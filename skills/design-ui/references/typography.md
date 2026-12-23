@@ -80,13 +80,13 @@ A fallback is a resilience measure, not a license to substitute a different desi
 
 ## Verification
 
-Inspect real content at mobile, tablet, and desktop widths. Check:
+Inspect real content at the task's selected viewports rather than imposing a fixed matrix. For Build, use the inspection scope in [Preview and refinement](build.md#preview-and-refinement). Check:
 
 - Face identity and intended roles in the actual render.
 - Hierarchy and heading order.
 - Wrapping, overflow, clipping, and italic descenders.
 - Measure, leading, and paragraph rhythm.
 - Tabular alignment and changing-number stability.
-- Contrast in every theme and state.
+- Contrast in every promised theme and affected state.
 
 Count distinct families and roles across the render. Additional faces need a defined job; unexplained proliferation is a system-consistency defect.

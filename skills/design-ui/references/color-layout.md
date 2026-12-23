@@ -128,6 +128,6 @@ Apply the nested geometry, border, shadow, and elevation rules in [polish.md](po
 - Do not rely on hover to expose essential information or actions.
 - Meet the touch-target sizing and separation rules in [accessibility.md](accessibility.md).
 - Use dynamic viewport units where mobile browser chrome would otherwise cause jumps.
-- Preserve content, actions, and state visibility at every breakpoint.
+- Preserve content, actions, and state visibility at every breakpoint. When space narrows, reallocate space or wrap complete semantic groups before truncating content, collapsing controls to icons, or moving actions into overflow menus; primary actions and primary states must not disappear.
 
 Inspect real renders and computed values. A layout that merely avoids horizontal overflow can still fail hierarchy, reachability, or task completion.

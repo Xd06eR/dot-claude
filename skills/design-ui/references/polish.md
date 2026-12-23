@@ -12,13 +12,13 @@ Check icon and text baselines together at the rendered size rather than trusting
 
 ## Nested geometry
 
-Nearby nested rounded surfaces should feel concentric:
+Classify the parent/child relationship before changing a child radius:
 
-```text
-outer radius = inner radius + gap
-```
-
-Treat this as optical guidance rather than a formula to impose on unrelated surfaces. Large gaps can make two surfaces independent instead of nested.
+| Arrangement | Rule |
+|---|---|
+| Concentric inset | For circular arcs sharing a center, `outer radius = inner radius + gap`. For nested superellipses, subtraction is nominal; inspect diagonal whitespace rather than assuming equal spacing |
+| Flush fill or adjoining segments | The enclosure owns the exposed outer corners while internal joins stay square. Match hover fills and pseudo-elements to that contour without clipping popups or focus rings |
+| Independent child card or group | Choose the child's own role and size treatment instead of mechanically subtracting all parent padding |
 
 Keep radius, border, and component geometry consistent with the surface's shape system. A rounded control inside an otherwise sharp composition needs a deliberate reason.
 
@@ -32,7 +32,7 @@ Use borders for separation and focus. Use shadows when an element genuinely rise
 - Choose border or shadow for one elevation signal; stacking both can create a ghost card.
 - Avoid heavy default shadows on dense operational UI.
 
-Inspect elevation in both themes and over real content, not only over the default canvas.
+Inspect elevation in every promised theme affected by the change and over real content, not only over the default canvas.
 
 ## Images and media
 
@@ -107,6 +107,8 @@ Reserve space or overlay error notices so their appearance does not shift the su
 
 Gate hover-specific enhancements behind actual hover capability rather than viewport width. A tap must not leave a stuck background, revealed action, or highlight intended only for hover.
 
+On mixed-input devices, touch events must not trigger mouse-only hover behavior. Keep selected, expanded, enabled, pressed, and focus treatments independent of hover; clearing hover residue must not clear those states.
+
 Check that:
 
 - Essential actions do not depend on hover.
@@ -125,6 +127,18 @@ Specify the properties that transition rather than using `transition: all`.
 Lead a polish review with the specificity verdict from the anti-convergence check in [anti-slop.md](anti-slop.md): could an unrelated product use this UI unchanged after a name and copy swap? If so, identify which subject-specific decisions are still missing.
 
 For an interaction-heavy surface, walk the primary task as the people the interface actually serves, such as an impatient expert, a first-time user, and a keyboard or assistive-technology user. Report concrete failures for each rather than generic concerns.
+
+Express each finding in a reproducible form:
+
+```text
+Location: <where>
+Compared: <objects or visible endpoints>
+Observed: <relationship versus intended relationship>
+Correction: <responsible owner and change>
+Retest: <condition that could invalidate the fix>
+```
+
+For example, a title closer to an action cluster than the actions are to one another visually joins that cluster; name the grouping correction and retest with a long title and hover state. Token compliance alone does not establish the intended relationship.
 
 Report changes as before-and-after rows when that makes the improvement inspectable:
 

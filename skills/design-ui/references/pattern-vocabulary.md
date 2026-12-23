@@ -2,6 +2,24 @@
 
 Use these established pattern names to discuss and compare visual directions precisely. They are a vocabulary, not a checklist to include in every design.
 
+## Content before pattern
+
+Name what the content is as a thing before choosing a visual pattern. "Five dependent steps, each with a duration and result" can guide a structure; "features" cannot. If one line describes two unrelated ideas, split them instead of forcing them into one container.
+
+| Content shape | Structural form | Failure test |
+|---|---|---|
+| Ordered, dependent steps with distinct outcomes | Sequence or timeline showing each result | The steps could swap positions without changing their meaning |
+| Several uses or states of one product | One frame with tabs or a switcher | The control changes only a caption or decoration, not the product state |
+| Two states or costs under the same conditions | Matched side-by-side views, a toggle, or a divider | The comparison changes units or conditions between the two sides |
+| A range or specification | A scale with reference points, or spec rows beside a dimension drawing | The graphic does not help the reader interpret the actual values |
+| Projects, rooms, or goods with facts | An index, case rows, or a gallery with a fact line per item | Identical cards hide differences that should drive a choice |
+| A user choice that changes a result | A configurator with selection and result together at every viewport | A narrow layout separates the choice from its consequence |
+| Evidence with sources and conditions | A sourced figure, matched comparison, or ledger | A number lacks its unit, source, or basis |
+
+After choosing the form, cover the heading. The render should still reveal what kind of information the section carries. Give a composed content section one dominant element, such as the chart, first step, total, or open frame, and make the rest subordinate. Equal weight everywhere reads as a template.
+
+The catalog below supplies names for techniques after the content's structure is settled.
+
 ## Hero patterns
 
 - **Asymmetric split hero:** text on one side and an asset on the other, with deliberate negative space.

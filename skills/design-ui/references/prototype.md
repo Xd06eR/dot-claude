@@ -74,7 +74,7 @@ A prototype that needs extensive production hardening before it can answer the q
 
 Open the artifact when the environment permits or give the user its exact path and run method. Explain the controls, the scenarios, and the state to watch. For a UI prototype, inspect the render using [build.md](build.md).
 
-Record what was actually exercised and what remains untested. Screenshots can demonstrate layout, but they cannot prove a gesture, transition, or interaction. Name the environment and evidence behind behavioral claims.
+Record each guided scenario's known initial state, ordered actions, expected observable checkpoints, and actual results. When browser automation is available, follow [Drive interaction scenarios](build.md#drive-interaction-scenarios) to execute them. Record what remains untested. Screenshots can demonstrate layout, but they cannot prove a gesture, transition, or interaction. Name the environment and evidence behind behavioral claims.
 
 ## Capture the verdict
 
@@ -89,7 +89,9 @@ When the question is answered, report:
 
 Preserve a validated logic module as the source for a proper implementation. Rewrite UI and interaction code to production standards rather than promoting the prototype shell unchanged.
 
-Disposable artifacts remain under `.scratch/design-ui/` by default. If the user wants a durable primary source, capture the named artifacts and verdict on a throwaway branch.
+After capturing the verdict, or when the user explicitly stops before a verdict, stop session-created servers, browser sessions, and debug profiles and clear their temporary state without deleting the named evidence. On an early stop, report the question as unanswered and identify what remained untested. For hosted experiments, preserve unrelated and user-authored changes and remove switchers, rejected alternatives, temporary wrappers, styles, and routes from production source. Restore the original production state when no decision is adopted. Cleanup does not authorize a branch or commit.
+
+Disposable artifacts remain under `.scratch/design-ui/` by default. If the user wants a durable primary source, ask for its destination. Branch creation and commits each require explicit user authorization; otherwise retain the named artifacts and verdict under `.scratch/design-ui/` and report their paths.
 
 ## Anti-patterns
 

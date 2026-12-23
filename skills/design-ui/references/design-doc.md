@@ -110,7 +110,13 @@ Use a small named rule only when it captures a doctrine worth citing later. Do n
 
 Document each value once and let consumers reference it. Do not define competing values in multiple sections.
 
-A preview, implementation, or review that contradicts the file is a finding to resolve with the user, not permission to rewrite the file silently.
+A preview, implementation, or review that contradicts the file is a finding to resolve with the user, not permission to rewrite the file silently. Classify the discrepancy before editing:
+
+- **Approved-direction conflict:** the implementation violates a currently approved visual decision. Correct the implementation or obtain an explicit new direction from the user.
+- **Observed-value drift:** the implementation contains a candidate durable value that the file does not record. Present the discrepancy and record the observed value only after the user approves it as a durable decision.
+- **Verification-harness drift:** a capture recipe, selector, fixture, or test environment no longer reaches the intended surface. Repair the harness and rerun it without rewriting product or design truth.
+
+A code change alone does not prove that `DESIGN.md` is stale. A file hash or schema match establishes artifact identity or shape, never visual truth.
 
 ## Confirmation and handoff
 

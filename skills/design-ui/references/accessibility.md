@@ -48,6 +48,7 @@ Use established, well-tested focus-trap or headless-component behavior already p
 - Tab order follows the logical task and reading order; positive tabindex values are not used to patch broken structure.
 - Focus is always visible and is not hidden behind sticky or overlapping surfaces.
 - Focus moves intentionally when a dialog, menu, or view opens and returns to a logical trigger when it closes.
+- Resize and reflow preserve input drafts and keyboard focus. A control that remains visible and interactive is not remounted merely to change layout; if the focused control is removed, move focus to a suitable surviving control without opening a mobile keyboard unnecessarily.
 - An active modal contains focus and makes the background inert, including blocking background scroll, and Escape closes it where appropriate.
 - Menus, popovers, tabs, carousels, and custom widgets implement their expected arrow-key and activation behavior.
 - No interaction requires a precise pointer path or hover alone.
@@ -81,7 +82,7 @@ Use established, well-tested focus-trap or headless-component behavior already p
 
 Use a real browser and keyboard to exercise the primary task. Inspect accessibility tree or equivalent semantics where tooling permits.
 
-Verify at representative mobile and desktop sizes, in every promised theme, and with reduced motion enabled. Test zoom and text resizing where the surface supports them.
+Verify using the viewports and input paths relevant to the affected accessibility properties and the current procedure's inspection scope. For Build, follow [Preview and refinement](build.md#preview-and-refinement). Include every promised theme when visual presentation is affected and reduced motion when motion or timing is affected. Test zoom and text resizing when text, layout, or known user needs make them relevant.
 
 Screenshots and resized viewports can verify layout but cannot prove gesture or keyboard behavior. For behavioral evidence, name what produced it: emulated viewport, synthesized touch or pointer input, physical device, browser engine, and any assistive technology used.
 

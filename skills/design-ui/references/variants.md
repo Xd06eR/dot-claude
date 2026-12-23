@@ -107,4 +107,15 @@ Restate the selected direction in concrete terms:
 - The signature interaction or material.
 - The path to the selected artifact.
 
-If any line is only a mood, keep exploring. A variant round is complete when the user selects a direction or explicitly stops exploration. Close the round by reporting the selected direction or explicit stop, the artifact paths, the checks run, and any unresolved decisions. Once the direction is specific enough to implement, continue through [build.md](build.md), or record the approved system decisions through [design-doc.md](design-doc.md) when documentation was requested.
+If any line is only a mood, keep exploring without terminal cleanup.
+
+After the selected direction is specific enough to implement, or the user explicitly stops, clean up the comparison:
+
+- Preserve unrelated and user-authored changes.
+- Remove comparison scaffolding from production source, including switchers, rejected alternatives, temporary wrappers, styles, parameters, and routes.
+- Restore the original production state when exploration stops without a selection.
+- Stop session-created servers, browser sessions, and debug profiles and clear their temporary state; retain the named captures, reports, and `.scratch/design-ui/` artifacts.
+
+The selected result remains a direction, not promoted comparison code. Implement it through the route below rather than carrying the comparison shell into production. Cleanup does not authorize a branch or commit.
+
+A variant round is complete when the user selects a direction or explicitly stops exploration. Close the round by reporting the selected direction or explicit stop, the artifact paths, the checks run, and any unresolved decisions. An explicit stop without a selection ends after cleanup and the report. With a selected direction, follow [Present the direction](direction.md#present-the-direction) for implementation routing. When no spec-driven stop applies, continue through [build.md](build.md), or record the approved system decisions through [design-doc.md](design-doc.md) when documentation was requested.
