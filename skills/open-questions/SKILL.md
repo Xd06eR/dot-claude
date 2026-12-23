@@ -39,7 +39,10 @@ Omit `Depends on` when the entry is independent, `Blocked by` when no external g
 
 ## Settlement: approve and store the spec
 
-When `grill-me` reaches an empty frontier and the user confirms shared understanding:
+Enter Settlement only after the user confirms shared understanding through one of these paths:
+
+- `grill-me` has reached an empty frontier.
+- The `design-ui` skill has settled its direction under its own completion criterion.
 
 1. **Check readiness.** Name every source entry whose rulings this spec carries. No source entry or entry in its dependency chain may have `Ruling: "open"` or a `Blocked by` field. Every requirement, invariant, and constraint must map to one or more behaviors or acceptance criteria that cover its stated scope. Return to grilling for open decisions; wait for external gates.
 2. **Record qualifying ADRs.** Call the Skill tool with "domain-modeling".

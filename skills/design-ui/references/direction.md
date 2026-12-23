@@ -35,6 +35,8 @@ State the direction as a **one-line Design Read**: the surface and audience, the
 
 Interview the user until the decisions that change the artifact are settled. Ask two or three questions per round, chosen for how much their answers alter the direction, comparison, or experiment, and give a recommended answer with each. Find facts in the repository or with available tools instead of asking the user for them; assert the likely reading and invite correction rather than asking what evidence already answers.
 
+For a build-bound feature, call the Skill tool with "open-questions" when the first design question or ruling arises. It maintains `OPEN-QUESTIONS.md` as the interview proceeds and owns the **Approve and hand off** step; this interview continues to own the visual decisions.
+
 The interview is done when every decision in the Establish list above is settled by the user or written as a stated assumption the user approved. Do not turn unresolved product or preference choices into silent assumptions. Proceed on stated assumptions only when the user asks to continue without more discussion.
 
 Recommendations come from the product's world, never from category fashion: never offer canned aesthetic lanes ("clean and minimal", "modern SaaS") as options.
@@ -127,3 +129,5 @@ Apply Hick's Law: present one coherent recommendation rather than an unranked me
 When an independent opinion would materially improve the decision and the user authorizes a subagent, offer one fresh-context design direction. Keep your own draft out of its prompt so the second direction is not anchored. Agreement is not a vote: present meaningful divergences as alternatives for the user, and report whether the independent pass completed, was unavailable, or was declined.
 
 Invite adjustment on named decisions. A direction is settled when the user can approve what will be built and what will deliberately remain outside the direction.
+
+After `open-questions` completes **Approve and hand off** for this work, complete any requested `DESIGN.md` step, then stop instead of continuing into Build. Wait for the user to invoke `implement-spec` with the spec name.

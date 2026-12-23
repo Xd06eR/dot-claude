@@ -123,4 +123,4 @@ After approval, write or update the file and report:
 - Any assumptions left for the user.
 - The implementation or verification work that should follow.
 
-Continue through [build.md](build.md). The document and the implementation must not become independent authorities.
+After the documentation report, follow the implementation routing in [Present the direction](direction.md#present-the-direction); non-spec-driven work continues through [build.md](build.md). The document and the implementation must not become independent authorities.
