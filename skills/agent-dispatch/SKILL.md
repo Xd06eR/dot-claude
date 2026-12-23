@@ -4,7 +4,7 @@ description: The prompt contract for new Agent dispatches. Use before writing th
 origin: custom
 ---
 
-Give the subagent every task-specific rule it needs instead of assuming it inherits this skill or the main agent's context. Assemble the brief from the core template and only the optional clauses that apply. Replace angle-bracket slots with task-specific content. Copy the execution boundary and selected clauses verbatim.
+Give the subagent every task-specific rule it needs instead of assuming it inherits this skill or the main agent's context. Assemble the brief from the core template and only the optional clauses that apply. Replace angle-bracket slots with task-specific content. Copy the execution boundary and selected optional clauses verbatim.
 
 ## Core template
 
@@ -82,10 +82,10 @@ When the dispatch makes claims against documented standards:
 
 ### Long output
 
-When output may reach 30 lines, replace `<absolute path>` with the report destination:
+When the report may reach 30 lines, replace `<absolute path>` with the report destination:
 
 ```text
-- When substance runs long (30+ lines), write it to <absolute path> in full and return a faithful structured summary plus the path.
+- When your report reaches 30 lines, write the full report to <absolute path> and return a faithful structured summary with the path. An environment guard blocks subagent file writes when the filename starts with `report`, `findings`, `summary`, or `analysis`.
 ```
 
 ### Path operations
@@ -107,6 +107,6 @@ When the brief carries identifiers or method parameters needed to reproduce the 
 ## Orchestration for the main agent
 
 - **Recipe before fan-out:** once a hard subtask is solved, write the recipe (exact steps, diff pattern, or checklist) before fanning out batch application to fresh dispatches.
-- **Parallel fan-out:** run only independent chunks and declare the maximum dispatch count up front, with a hard stop at that limit.
+- **Parallel fan-out:** run only independent chunks and declare the maximum total dispatch count for the fan-out up front, with a hard stop at that limit.
 - **Result validation:** if a result omits a requested identifier or method detail, request those details through SendMessage once; if they remain missing, record a gap, never a pass.
 - **Resume before dispatching anew:** continue the same subagent's work or ask follow-up questions through SendMessage; dispatch a new Agent only for new work.
