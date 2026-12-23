@@ -52,7 +52,9 @@ if [ -z "$CALLER_AGENT_ID" ]; then
   done
 fi
 if [ -n "$CALLER_AGENT_ID" ]; then
-  echo "BLOCKED: Only the main agent can dispatch subagents. Return work that outgrows one context as a split proposal." >&2
+  # Keep the text after BLOCKED: identical to Execution boundary in
+  # ../skills/agent-dispatch/SKILL.md (Core template).
+  echo "BLOCKED: Only the main agent can dispatch subagents. Return work that outgrows one context to the main agent as a split proposal." >&2
 elif [ "$SAME_TURN" -eq 1 ]; then
   echo "BLOCKED: Skill(agent-dispatch) and Agent were called in the same turn, so this prompt was written before the skill loaded. The skill is now loaded. Rewrite the prompt from its contract before calling Agent again." >&2
 else
