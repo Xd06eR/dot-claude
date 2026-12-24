@@ -23,13 +23,13 @@ Before going further, confirm the fixed point resolves (`git rev-parse <fixed-po
 
 ### 2. Identify the spec source
 
-Look for the originating requirements, in this order:
+Look for the originating spec, in this order:
 
 1. A path or contents supplied by the caller.
 2. The relevant approved spec in `OPEN-QUESTIONS.md`.
 3. Issue references in the commit messages (`#123`, `Closes #45`, GitLab `!67`, etc.), fetched through the project's tracker workflow when one exists.
 4. A spec file under `docs/`, `specs/`, or `.scratch/` matching the branch name or feature.
-5. If nothing is found, ask the user where the requirements are. If there are none, the **Spec** subagent will skip and report "no spec available".
+5. If nothing is found, ask the user where the spec is. If they say there isn't one, the **Spec** subagent will skip and report "no spec available".
 
 ### 3. Identify the standards sources
 
