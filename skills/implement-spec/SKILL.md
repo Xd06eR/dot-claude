@@ -22,19 +22,19 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
 ## Steps
 
-1. Present the task graph and the dispatch plan.
+1. Present the task graph and the dispatch plan, with each slice's seams under test, and wait for the user to confirm the seams.
 
 2. (optional) Use an **exploration subagent** for relevant codebase files or external documentation. Have it write any notes in the project's `.scratch/` directory; give future subagents the notes' absolute path. This lets **implementer subagents** focus on implementation rather than exploration.
 
-3. Create an **integration branch** and check it out in a separate, clean worktree. Record its starting commit for the code review.
+3. Create an **integration branch** and check it out in a separate, clean worktree. Write its starting commit to the project's `.scratch/` for the code review.
 
-4. Use a fresh **implementer subagent** for each slice, each in its own worktree on its own branch. Each implementer subagent:
-   - confirms its worktree is based on the **integration branch** before starting, and resets onto it if not;
+4. Use a fresh **implementer subagent** for each slice, each in its own worktree on its own branch, and give it the slice's confirmed seams in the dispatch prompt. Each implementer subagent:
+   - confirms its worktree is based on the **integration branch** before starting, and rebases onto it if not;
    - calls the Skill tool with "tdd" to build the slice;
    - calls the Skill tool with "diagnosing-bugs" for a hard bug that resists the red-green loop;
    - merges the **integration branch** tip into its own branch before reporting done
 
-5. Once an **implementer subagent** completes, merge its work to the **integration branch** in the integration worktree with a **merger subagent**. The merger runs integration checks after merging.
+5. Once an **implementer subagent** completes, merge its work to the **integration branch** in the integration worktree with a **merger subagent**. The merger runs integration checks after merging; a failed check holds the **frontier** and goes back to that slice's **implementer subagent**.
 
 6. When an integration merge advances the **frontier**, dispatch fresh **implementer subagents** for the newly unblocked slices. Parallel slices must have disjoint write scopes and stable shared contracts.
 
