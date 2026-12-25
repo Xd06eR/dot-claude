@@ -5,8 +5,10 @@
 # prompt contract.
 # Scans the session transcript, via transcript_path in the hook input, since
 # the last compact summary (isCompactSummary: true). /clear starts a fresh
-# transcript and /compact drops loaded skill text, so only a compact summary
-# resets the horizon; ordinary user turns do not force a re-invoke.
+# transcript. Compaction re-attaches invoked skills budget-capped (first
+# 5,000 tokens each, most recent first, older skills droppable), so the
+# re-attached contract is not trusted: only a compact summary resets the
+# horizon, and ordinary user turns do not force a re-invoke.
 # The current Agent tool_use_id must resolve to a message.id that differs
 # from the Skill(agent-dispatch) message.id, so emitting Skill and Agent
 # in the same turn blocks instead of passing on the just-written Skill line.
