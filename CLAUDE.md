@@ -37,7 +37,7 @@ When a task needs a real browser, use the `playwright` and `chrome-devtools-mcp`
 
 ## RTK
 
-rtk is a token-optimized Bash proxy: its hook rewrites commands automatically. Chained pipelines can garble through the rewrite. `rtk proxy <cmd>` is the raw, unfiltered path for debugging.
+rtk is a token-optimized Bash proxy: its hook rewrites commands automatically. Chained pipelines can garble through the rewrite. `rtk proxy <cmd>` is the raw path for debugging.
 
 ## Git
 
