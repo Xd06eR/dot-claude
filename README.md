@@ -1,80 +1,51 @@
-# ~/.claude Agent Harness
+# Claude Code Agent Harness
 
-My git-tracked agent harness for Claude Code.
+This repository is the `~/.claude` directory itself.
 
-## Tracked configuration
+## Workflow
 
-| Path | Description |
-|---|---|
-| `.claude/rules/` | Harness rule modules (project-scope: loads only in this repo) |
-| `agents/` | Agent definitions |
-| `hooks/` | Hooks (git/gh mutation + secret-path guards) |
-| `rules/` | Engineering rules |
-| `scripts/` | Probe scripts (proxy.mjs: Claude Code payload audit) |
-| `skills/` | Skill modules (see Skill Sources) |
-| `.gitattributes` | Line ending normalization (LF) |
-| `.gitignore` | Allowlist configuration |
-| `CANON.md` | Harness rulings and maintenance rulebook |
-| `CLAUDE.md` | Global system instructions |
-| `LICENSE` | MIT License |
-| `README.md` | This document |
-| `settings.json` | Settings and environment |
+```mermaid
+flowchart TD
+    grill_with_docs["grill-with-docs"] -.-> grill_me["grill-me"]
+    grill_with_docs -.-> open_questions["open-questions"]
+    design_ui["design-ui"] -.-> open_questions
+    grill_me -->|design settles| open_questions
+    open_questions -->|spec approved| implement_spec["implement-spec"]
+    implement_spec -.-> code_review["code-review"]
+    code_review -->|confirmed defect| implement_spec
+    code_review -->|review passes| open_questions
+```
 
-## The workflow spine
-
-The pipeline in order: `setup-workflow` once per project · `session-sync` at session start and end · then per feature: grill-me / grill-with-docs → plan-from-design → build-brief → build-feature → (code-review, as needed). Each step's trigger and mechanics live in its skill's description and body.
-
-**Layers are optional; the rest are phase artifacts:** `OPEN-QUESTIONS.md`, `CONTEXT.md`, `TODO.md` (default on), `docs/adr/` are adopted per project as needed; `docs/plan/`, `docs/build/` are filled by the pipeline as work reaches each phase.
-
-## The four workflow paths
-
-Two axes, four paths. The docs axis picks the opening: `grill-me` keeps rulings in the conversation, `grill-with-docs` captures them as they are made. The spine axis picks how much of the spine runs: a settled design that fits one context builds directly via `build-feature` with no feature named (it steps back to `plan-from-design` past one context); anything bigger, or work that needs the full cycle to stay maintainable, runs the spine end to end.
-
-| Opening | Build directly | Plan first |
-|---|---|---|
-| `grill-me` | toy / quick work | quick work, planned |
-| `grill-with-docs` | a small feature in a maintained project | the full cycle |
+Dashed arrows are one skill calling another. Solid arrows follow a spec from design to close.
 
 ## Skill sources
 
-Every skill and agent carries its primary source in frontmatter `origin` (`custom` for the hand-built ones). Adopted from:
+Every skill carries its primary source in frontmatter `origin` (`custom` for the hand-built ones). Adopted from:
 
-- [claude-plugins-official](https://github.com/anthropics/claude-plugins-official)
 - [deepseek-harness](https://github.com/deepseek-ai/deepseek-harness)
-- [ECC](https://github.com/affaan-m/ECC)
-- [gstack](https://github.com/garrytan/gstack)
 - [mattpocock](https://github.com/mattpocock/skills)
 - [pstack](https://github.com/cursor/plugins/tree/main/pstack)
 - [reverse-skill](https://github.com/zhaoxuya520/reverse-skill)
 
-Upstream changes are adoption candidates, gated per the adoption review in [CANON.md](CANON.md#2-adopting-and-extracting-components).
-
 ## Hooks
-
-`settings.json` wires PreToolUse hooks on `Bash` and `Agent`; the guard scripts are tracked in `hooks/` and their header comments are the source of truth.
 
 | Hook | Purpose |
 |------|---------|
-| `rtk hook claude` | Token-optimized Bash proxy; requires RTK on `PATH` |
-| `~/.claude/hooks/block-git-gh-mutations.sh` | Blocks dangerous `git`/`gh` mutations, keeping them user-run |
-| `~/.claude/hooks/block-secret-paths.sh` | Backstops the Read-deny for secret paths |
-| `~/.claude/hooks/block-agent-without-protocol.sh` | Blocks subagent dispatches with no prior agent-dispatch skill invoke |
+| `rtk hook claude` | Token-optimized Bash proxy |
+| `hooks/block-agent-without-protocol.sh` | Blocks dispatches by subagents and those with no prior agent-dispatch skill invocation |
+| `hooks/block-git-gh-mutations.sh` | Blocks remote or irreversible `git` commands, `git -C`, and `gh auth token` |
+| `hooks/block-secret-paths.sh` | Blocks Bash access to secret paths |
 
 ## Restore MCP servers
 
-User-scope MCP registrations live in `~/.claude.json`, which is per-machine and untracked. One manual command after a fresh clone:
+User-scope MCP registrations live in `~/.claude.json`, which is per-machine and outside this repository. One command after a fresh clone:
 
 ```bash
 claude mcp add --scope user --transport http context7 https://mcp.context7.com/mcp
 ```
 
-Register the plain URL as shown. Verify with `claude mcp list` (expect `Connected`).
+Verify with `claude mcp list` (expect `Connected`).
 
-## Security & credentials
+## Credentials
 
-**Protecting a new credential:**
-
-1. If the agent must not read its file, block both paths: add a `Read(...)` rule to `permissions.deny`, and add a pattern to `SECRET_PATTERNS` in `hooks/block-secret-paths.sh`.
-2. If the credential unlocks a dangerous command (egress, install, remote access), add the command to `permissions.ask`.
-
-The full `allow` / `ask` / `deny` posture and the Anthropic-traffic disable flags live in `settings.json`; read it directly for the current set.
+To protect a credential file from the agent, block both routes: add a `Read(...)` rule to `permissions.deny`, and add a pattern to `SECRET_PATTERNS` in `hooks/block-secret-paths.sh`. Verify each block with an empty dummy file of the same name: a Read and a Bash `grep` on it should both be denied.
