@@ -46,7 +46,6 @@ paths:
   - "**/*.mk"
   - "**/*.yml"
   - "**/*.yaml"
-  - "**/package.json"
   - "**/requirements*.txt"
   - "**/tsconfig*.json"
   - "**/*.mdx"
@@ -59,6 +58,6 @@ paths:
 - Legal or license headers.
 - Documentation comments for a published public API contract, not internal or merely exported code.
 - Non-obvious behavior forced by an external dependency, platform, vendor, or protocol we cannot change, with an issue or RFC link when available.
-- Narrowly scoped tool directives with their justification, and toolchain-mandated safety documentation; `@ts-ignore`, `@ts-nocheck`, and file-wide check disables never qualify.
+- Narrowly scoped tool directives with their justification, and toolchain-mandated safety documentation; file-wide check disables never qualify.
 
-For anything else, change the code: rename, extract, strengthen types, or redesign surprising behavior. When a type, runtime check, test, or lint rule can carry a stated constraint, encode it there and delete the comment. Delete process narration, change narration, commented-out code, and justifications for workarounds whose cause we can change. When unsure, delete.
+For anything else, change the code: rename, extract, strengthen types, or redesign surprising behavior. When a type, runtime check, test, or lint rule can carry a stated constraint, encode it there and delete the comment. Delete process narration, change narration, section banners, commented-out code, and justifications for workarounds whose cause we can change. When unsure, delete.
