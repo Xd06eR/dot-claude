@@ -15,7 +15,7 @@
  *
  * Run:   node proxy.mjs
  *
- * Zero runtime dependencies — Node built-ins only. Requires Node 18+.
+ * Requires Node 18+.
  */
 
 import http from "node:http";
@@ -23,7 +23,7 @@ import https from "node:https";
 import os from "node:os";
 import fs from "node:fs";
 import path from "node:path";
-import { execSync, spawn } from "node:child_process";
+import { execSync, spawn, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const PORT = Number(process.env.PORT ?? 8787);
@@ -94,7 +94,9 @@ function parseArgs(argv) {
   const bad = (msg) => { console.error(msg); out.help = true; out.hadError = true; };
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
-    const [key, inline] = arg.split("=");
+    const eq = arg.indexOf("=");
+    const key = eq < 0 ? arg : arg.slice(0, eq);
+    const inline = eq < 0 ? undefined : arg.slice(eq + 1);
     if (key === "--help") out.help = true;
     else if (key === "--raw") out.raw = true;
     else if (key === "--save") out.save = true;
@@ -114,14 +116,12 @@ function parseArgs(argv) {
 
 const FLAG = parseArgs(process.argv.slice(2));
 if (FLAG.help) { console.log(USAGE); process.exit(FLAG.hadError ? 1 : 0); }
-let VERSION = "unknown";
-try { VERSION = execSync("claude --version", { shell: true }).toString().match(/([\d.]+)/)?.[1] || "unknown"; } catch { /* claude missing: the spawn below reports it cleanly */ }
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DUMP_DIR = path.join(HERE, "dumps");
 
-/** Rough per-item token estimate (bytes / 4). The real input total comes from
- * the response usage; per-item counts are not reported by the provider. */
+/** bytes/4 estimate; the provider reports only the input total (in usage),
+ * never per-item counts. */
 const estTokens = (bytes) => Math.round(bytes / 4);
 
 /** Wire basis for text spans: JSON-escaped size, matching how system and
@@ -136,9 +136,8 @@ const isTokenCount = (reqPath) => reqPath.includes("count_tokens");
  * custom gateways authenticate with headers beyond any fixed name list. */
 const isSecretHeader = (k) => /auth|key|token|secret|cookie/i.test(k);
 
-/** Strip hop-by-hop and encoding headers so the captured response is readable,
- * recompute content-length, and pass auth through untouched so the real request
- * still authenticates. */
+/** Strip hop-by-hop and encoding headers so the captured response stays
+ * readable; recompute content-length for the forwarded body. */
 function forwardHeaders(headers, body) {
   const out = { ...headers };
   delete out["host"];
@@ -348,7 +347,6 @@ function segmentSystemMessage(text, out) {
     else push("MCP server instructions", mcpAt, regionEnd);
   }
   if (skillsAt >= 0) push("skills", skillsAt, skillsEnd);
-  // residual: uncovered spans are reported, never dropped
   let cursor = 0;
   for (const [s, e] of covered.slice().sort((a, b) => a[0] - b[0])) {
     if (s > cursor) push("other", cursor, s);
@@ -357,8 +355,7 @@ function segmentSystemMessage(text, out) {
   if (cursor < text.length) push("other", cursor, text.length);
 }
 
-/** The single audit object every output renders: measured sections, tool
- * schemas, totals, and provider-counted input tokens. */
+/** The one audit object both renderers consume. */
 function buildAudit(reqJson, inputTokens, version, wireBytes) {
   const tools = (reqJson.tools || [])
     .map((t) => ({ name: t.name ?? "(unnamed)", server: /^mcp__([^_]+)__/.exec(t.name ?? "")?.[1] ?? "built-in", bytes: Buffer.byteLength(JSON.stringify(t)) }))
@@ -429,8 +426,6 @@ function categoryRows(audit) {
   return { rows, wireBytes: audit.wireBytes, tok };
 }
 
-/** The report: /context-style categories first, then the ranked tool table
- * and the memory files with their origin. */
 function printAudit(audit) {
   const { rows, wireBytes, tok } = categoryRows(audit);
   const pct = (b) => (wireBytes ? ((b / wireBytes) * 100).toFixed(1) : "0.0");
@@ -456,11 +451,8 @@ function writeDump(scope, ext, content) {
   return file;
 }
 
-/** Emit the flagged output for one main request. Outcomes map one-to-one to
- * the usage table: --raw writes the body verbatim; --save (or --what all)
- * writes the scope's Markdown; a scope on the terminal appends its increment
- * after the report. Each conversation (session or subagent) keeps one dump —
- * the latest request replaces earlier ones, tagged -subagent. */
+/** Each conversation (session or subagent) keeps one dump — the latest request
+ * replaces earlier ones, tagged -subagent. The outcome mapping lives in USAGE. */
 const DUMPED_SHAPES = new Map();
 
 function emitOutput(reqJson, rawBody, c, audit) {
@@ -578,8 +570,8 @@ function renderMessages(messages) {
   return ["<messages>", "", rendered.join("\n\n"), "", "</messages>"].join("\n");
 }
 
-/** Reassemble the streamed SSE response so we can read the reply — and pull the
- * real input-token count out of the usage events. */
+/** Reassemble the streamed SSE response and pull the real input-token count
+ * out of the usage events. */
 function decodeResponse(raw) {
   const events = [];
   for (const line of raw.split(/\r?\n/)) {
@@ -636,6 +628,8 @@ function renderMarkdown(c, audit, responseMd) {
 // Server
 // ---------------------------------------------------------------------------
 
+let captured = 0;
+
 function handle(req, res) {
   const reqPath = req.url ?? "/";
   const chunks = [];
@@ -655,6 +649,7 @@ function handle(req, res) {
           let reqJson = null;
           try { reqJson = JSON.parse(body.toString("utf8")); } catch { return; } // connection probes: empty body
           if (!Array.isArray(reqJson.tools) || reqJson.tools.length === 0) return; // sidecalls carry no tools
+          captured += 1;
           try {
             const { markdown, inputTokens } = decodeResponse(Buffer.concat(respChunks).toString("utf8"));
             const audit = buildAudit(reqJson, inputTokens, VERSION, body.length);
@@ -705,6 +700,11 @@ if (!claudeBin || /\.(cmd|bat|ps1)$/i.test(claudeBin)) {
   process.exit(1);
 }
 
+// Version comes from the same binary the probe launches, so the report never
+// labels one binary's payload with another's version.
+let VERSION = "unknown";
+try { VERSION = spawnSync(claudeBin, ["--version"]).stdout?.toString().match(/([\d.]+)/)?.[1] || "unknown"; } catch { /* the launch below reports a bad binary cleanly */ }
+
 const inlineSettings = JSON.stringify({ env: { ANTHROPIC_BASE_URL: `http://127.0.0.1:${PORT}` } });
 let child;
 try {
@@ -723,5 +723,6 @@ child.on("error", (err) => {
 });
 console.error(`[agent-proxy] probing: one headless claude run`);
 
-await new Promise((r) => child.on("exit", r));
+const exit = await new Promise((r) => child.on("exit", (code, signal) => r({ code, signal })));
+if (!captured) console.error(`[agent-proxy] no main request captured — claude exited (${exit.code === null ? `signal ${exit.signal}` : `code ${exit.code}`})`);
 await new Promise((r) => server.close(r));
