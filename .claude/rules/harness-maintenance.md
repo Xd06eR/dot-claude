@@ -19,6 +19,7 @@ How to update the harness (`~/.claude`) without silently degrading it.
 - **References:** a dependency reference may only point at content that loads at least as often as the referrer; a locator (name + path + when to read) is allowed at any level; targets are section names only, and every reference links directly to the section.
 - **Paths:** relative markdown links when read at the file (rules-tree links resolve via the injection header, a skill's companions via the invocation's base directory); absolute `~/.claude/...` when they travel to an unpredictable cwd (agent bodies, dispatch prompts, shell commands, write destinations).
 - **Component names stay bare:** `grill-me`, never `/grill-me`; slash only when quoting the command the user types (`/compact`).
+- **User-invoked skill mentions identify the skill:** user-invoked skills are invisible in context, so write "the `to-spec` skill", never just "`to-spec`".
 - **Canonical agent terms:** main agent, and subagents for its dispatched workers; no synonyms.
 - **Canonical invocation terms:** model-invoked and user-invoked; no synonyms.
 - **Headings and bullet labels:** sentence case for headings (first word plus proper nouns and coined phrases only; H1 document titles exempt), no trailing punctuation; bullet labels state the rule's content; element-convention labels may name the element instead; an established industry term is the strongest label form; never a synthetic coined term.
