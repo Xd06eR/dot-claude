@@ -35,7 +35,7 @@ State the direction as a **one-line Design Read**: the surface and audience, the
 
 Interview the user until the decisions that change the artifact are settled. Ask two or three questions per round, chosen for how much their answers alter the direction, comparison, or experiment, and give a recommended answer with each. Find facts in the repository or with available tools instead of asking the user for them; assert the likely reading and invite correction rather than asking what evidence already answers.
 
-For a build-bound feature, call the Skill tool with "open-questions" when the first design question or ruling arises. It maintains `OPEN-QUESTIONS.md` as the interview proceeds and owns the **Approve and hand off** step; this interview continues to own the visual decisions.
+For a build-bound feature, call the Skill tool with "open-questions" when the first design question or ruling arises. It maintains `OPEN-QUESTIONS.md` as the interview proceeds; the `to-spec` skill owns the **Iterate to approval** step; this interview continues to own the visual decisions.
 
 The interview is done when every decision in the Establish list above is settled by the user or written as a stated assumption the user approved. Do not turn unresolved product or preference choices into silent assumptions. Proceed on stated assumptions only when the user asks to continue without more discussion.
 
@@ -130,4 +130,4 @@ When an independent opinion would materially improve the decision and the user a
 
 Invite adjustment on named decisions. A direction is settled when the user can approve what will be built and what will deliberately remain outside the direction.
 
-After `open-questions` completes **Approve and hand off** for this work, complete any requested `DESIGN.md` step, then stop instead of continuing into Build. Wait for the user to invoke `implement-spec` with the spec name.
+After the `to-spec` skill completes **Iterate to approval** for this work, complete any requested `DESIGN.md` step, then stop instead of continuing into Build. Wait for the user to invoke the `implement-spec` skill with the spec name.

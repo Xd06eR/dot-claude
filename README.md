@@ -9,14 +9,17 @@ flowchart TD
     grill_with_docs["grill-with-docs"] -.-> grill_me["grill-me"]
     grill_with_docs -.-> open_questions["open-questions"]
     design_ui["design-ui"] -.-> open_questions
-    grill_me -->|design settles| open_questions
-    open_questions -->|spec approved| implement_spec["implement-spec"]
+    open_questions -->|design settles| to_spec["to-spec"]
+    grill_me -->|design settles| to_spec
+    to_spec -->|spec approved| implement_spec["implement-spec"]
     implement_spec -.-> code_review["code-review"]
     code_review -->|confirmed defect| implement_spec
     code_review -->|review passes| open_questions
 ```
 
 Dashed arrows are one skill calling another. Solid arrows follow a spec from design to close.
+
+Optional pre-grilling: run the `sharpen` skill to deepen a task brief or the `reframe` skill to find the expert words before entering the flow.
 
 ## Skill sources
 

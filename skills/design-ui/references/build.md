@@ -7,7 +7,7 @@ Build starts once the direction is settled enough to implement. The artifact is 
 Identify the available direction source:
 
 - **Visual reference:** an approved mockup or screenshot. Inspect it directly and treat its visible decisions as the target.
-- **Plan:** a written specification or a direction settled with the user in this session, except an approved spec in `OPEN-QUESTIONS.md`. Extract the intended visual and interaction decisions from it. For that approved spec, stop and wait for the user to invoke `implement-spec` with the spec name; Build does not own that path.
+- **Plan:** a written specification or a direction settled with the user in this session, except an approved spec in `OPEN-QUESTIONS.md`. Extract the intended visual and interaction decisions from it. For that approved spec, stop and wait for the user to invoke the `implement-spec` skill with the spec name; Build does not own that path.
 - **Existing system:** `DESIGN.md`, brand assets, tokens, components, or an established interface. Carry those decisions forward.
 - **Open brief:** use the grilling procedure in [direction.md](direction.md) to settle the decisions that would otherwise become guesses.
 
