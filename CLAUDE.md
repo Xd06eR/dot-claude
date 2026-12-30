@@ -43,4 +43,5 @@ rtk is a token-optimized Bash proxy: its hook rewrites commands automatically. C
 
 - Stage files by name; never `git add -A` or `git add .`.
 - One logical change per commit; conventional-commits subject line only (body on request).
+- Commit subjects are durable text; write for a reader who was not in the session.
 - Resolve merge conflicts per hunk; never blanket-take `--ours`/`--theirs`.
