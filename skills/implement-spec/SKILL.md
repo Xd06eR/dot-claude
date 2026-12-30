@@ -6,7 +6,7 @@ argument-hint: <spec>
 origin: mattpocock
 ---
 
-Implement the named approved spec and all its requirements. Read the spec and its `Source entries` list in `OPEN-QUESTIONS.md`; a missing spec stops the build.
+Implement the named approved spec and all its requirements. Read the spec and its `Source entries` list in `OPEN-QUESTIONS.md`.
 
 The goal is the entire spec implemented on a single **integration branch**.
 
@@ -34,7 +34,7 @@ Communication to and from subagents should be sparse. Communicate primarily thro
    - calls the Skill tool with "diagnosing-bugs" for a hard bug that resists the red-green loop;
    - rebases its own branch onto the **integration branch** tip and reruns the full test suite before reporting done
 
-5. Once an **implementer subagent** completes, merge its work to the **integration branch** with a **merger subagent** using `--ff-only`; when the merge would not fast-forward, the slice goes back to its **implementer subagent** to rebase its own branch onto the **integration branch** tip and rerun the full test suite before reporting again.
+5. Use one **merger subagent**, resumed for every merge. Once an **implementer subagent** completes, the merger merges the slice's work to the **integration branch** using `--ff-only`; when the merge would not fast-forward, the slice goes back to its **implementer subagent** to rebase its own branch onto the **integration branch** tip and rerun the full test suite before reporting again.
 
 6. When an integration merge advances the **frontier**, dispatch fresh **implementer subagents** for the newly unblocked slices. Parallel slices must have disjoint write scopes and stable shared contracts.
 
