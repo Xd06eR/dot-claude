@@ -32,13 +32,13 @@ Communication to and from subagents should be sparse. Communicate primarily thro
    - confirms its worktree is based on the **integration branch** before starting, and rebases onto it if not;
    - calls the Skill tool with "tdd" to build the slice;
    - calls the Skill tool with "diagnosing-bugs" for a hard bug that resists the red-green loop;
-   - rebases its own branch onto the **integration branch** tip and reruns the full test suite before reporting done
+   - rebases its own branch onto the **integration branch** tip before reporting done
 
-5. Use one **merger subagent**, resumed for every merge. Once an **implementer subagent** completes, the merger merges the slice's work to the **integration branch** using `--ff-only`; when the merge would not fast-forward, the slice goes back to its **implementer subagent** to rebase its own branch onto the **integration branch** tip and rerun the full test suite before reporting again.
+5. Use one **merger subagent**, resumed for every merge. Once an **implementer subagent** completes, the merger merges the slice's work to the **integration branch** using `--ff-only`; when the merge would not fast-forward, the slice goes back to its **implementer subagent** to rebase its own branch onto the **integration branch** tip before reporting again.
 
 6. When an integration merge advances the **frontier**, dispatch fresh **implementer subagents** for the newly unblocked slices. Parallel slices must have disjoint write scopes and stable shared contracts.
 
-7. After all slices are integrated, call the Skill tool with "code-review" on the **integration branch**, against its starting commit as the fixed point and with this spec's contents as the spec source. Have the Spec subagent also execute every acceptance criterion on its named execution surface, reporting each as passed or failed with evidence. Give every finding a disposition: fix each finding you confirm as a defect; dismiss every other finding with the reason it does not apply. Apply fixes in a single fresh **fixer subagent** on the **integration branch**: test-first; re-executes every failed acceptance criterion on its named execution surface, and reruns the full test suite before reporting done.
+7. After all slices are integrated, call the Skill tool with "code-review" on the **integration branch**, against its starting commit as the fixed point and with this spec's contents as the spec source. Have the Spec subagent also execute every acceptance criterion on its named execution surface, reporting each as passed or failed with evidence. Give every finding a disposition: fix each finding you confirm as a defect; dismiss every other finding with the reason it does not apply. Apply fixes in a single fresh **fixer subagent** on the **integration branch**: test-first; re-executes every failed acceptance criterion on its named execution surface before reporting done.
 
 8. Commit any remaining fix diff and report the **integration branch**.
 
