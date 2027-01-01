@@ -36,7 +36,7 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
 5. Once an **implementer subagent** completes, merge its work to the **integration branch** using `--ff-only` with one **merger subagent**, resumed for every merge; when `--ff-only` fails, the slice goes back to its **implementer subagent** to rebase its own branch onto the **integration branch** tip before reporting again.
 
-6. When an integration merge advances the **frontier**, dispatch fresh **implementer subagents** for the newly unblocked slices. Parallel slices must have disjoint write scopes and stable shared contracts.
+6. When an integration merge advances the **frontier**, dispatch more **implementer subagents** for the newly unblocked slices. This allows for maximum concurrency. Parallel slices must have disjoint write scopes and stable shared contracts.
 
 7. After all slices are integrated, call the Skill tool with "code-review" on the **integration branch**, against its starting commit as the fixed point and with this spec's contents as the spec source. Have the Spec subagent also execute every acceptance criterion on its named execution surface, reporting each as passed or failed with evidence. Give every finding a disposition: fix each finding you confirm as a defect; dismiss every other finding with the reason it does not apply. Apply fixes in a single fresh **fixer subagent** on the **integration branch**: test-first; re-executes every failed acceptance criterion on its named execution surface before reporting done.
 
