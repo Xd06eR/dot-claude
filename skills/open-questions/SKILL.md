@@ -4,7 +4,7 @@ description: Maintain OPEN-QUESTIONS.md as the project's design register. Use wh
 origin: custom
 ---
 
-Create `OPEN-QUESTIONS.md` at the project root on its first question, ruling, or spec.
+Create `OPEN-QUESTIONS.md` at the project root on its first question, ruling, or spec. Keep the register untracked.
 
 When exploring the codebase, read `GLOSSARY.md` (if it exists) so questions and rulings use the project's domain language, and respect ADRs in the area you're touching.
 
