@@ -26,7 +26,7 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
 2. (optional) Use an **exploration subagent** for relevant codebase files or external documentation. Have it write any notes in the project's `.scratch/` directory; give future subagents the notes' absolute path. This lets **implementer subagents** focus on implementation rather than exploration.
 
-3. Create the **integration branch** and check it out. Write its starting commit to the project's `.scratch/` for the code review.
+3. Create the **integration branch** and check it out.
 
 4. Use a fresh **implementer subagent** for each slice, each in its own worktree on its own branch, and give it the slice's confirmed seams in the dispatch prompt. Each **implementer subagent**:
    - confirms its worktree is based on the **integration branch** before starting, and rebases onto it if not;
